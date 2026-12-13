@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Countdown | Jamed</title>
+
     <link rel="icon" type="image/png" href="favicon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,6 +24,8 @@
             background: #f5f7fb;
             color: #17243a;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         nav {
@@ -41,38 +45,27 @@
             letter-spacing: -1px;
         }
 
-        nav a.back {
-            text-decoration: none;
-            color: #52647d;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        nav a.back:hover {
-            color: #2563eb;
-        }
-
         main {
-            min-height: calc(100vh - 90px);
+            flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 60px 20px;
+            padding: 65px 20px;
         }
 
         .countdown-container {
             width: 100%;
-            max-width: 850px;
+            max-width: 950px;
             text-align: center;
         }
 
         .eyebrow {
-            color: #2563eb;
+            color: #b58a32;
             font-size: 12px;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         h1 {
@@ -80,14 +73,17 @@
             letter-spacing: -3px;
             line-height: 1.1;
             margin-bottom: 18px;
+            color: #17243a;
         }
 
         .subtitle {
             color: #718096;
             font-size: 16px;
             line-height: 1.7;
-            margin-bottom: 55px;
+            margin-bottom: 60px;
         }
+
+        /* SCOREBOARD */
 
         .countdown {
             display: grid;
@@ -96,27 +92,114 @@
         }
 
         .time-box {
-            background: white;
-            border: 1px solid #e6ebf2;
-            border-radius: 18px;
-            padding: 35px 15px;
-            box-shadow: 0 10px 35px rgba(25, 50, 90, 0.05);
+            background: #102440;
+            border-radius: 17px;
+            padding: 27px 12px 22px;
+            box-shadow: 0 15px 35px rgba(15, 35, 65, 0.14);
+            border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .number {
-            font-size: clamp(35px, 7vw, 65px);
-            font-weight: 800;
-            letter-spacing: -3px;
-            color: #173b70;
+        .digits {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* INDIVIDUAL DIGIT */
+
+        .digit {
+            position: relative;
+            width: clamp(29px, 5.5vw, 57px);
+            height: clamp(48px, 9vw, 82px);
+            perspective: 350px;
+            font-size: clamp(32px, 6vw, 58px);
+            font-weight: 700;
+            color: #ffffff;
             font-variant-numeric: tabular-nums;
         }
 
+        .half {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            overflow: hidden;
+            background: #1b3558;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .top {
+            top: 0;
+            border-radius: 5px 5px 0 0;
+            border-bottom: 1px solid rgba(0,0,0,0.3);
+            align-items: center;
+        }
+
+        .bottom {
+            bottom: 0;
+            border-radius: 0 0 5px 5px;
+            align-items: center;
+            background: #142c4c;
+        }
+
+        /* THE ANIMATED FLIP */
+
+        .flap {
+            position: absolute;
+            z-index: 3;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            transform-origin: bottom;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .flap-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: #1b3558;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .flap-back {
+            transform: rotateX(180deg);
+            background: #142c4c;
+        }
+
+        .flipping {
+            animation: flip 0.58s ease-in forwards;
+        }
+
+        @keyframes flip {
+            0% {
+                transform: rotateX(0deg);
+            }
+            100% {
+                transform: rotateX(-180deg);
+            }
+        }
+
         .label {
-            margin-top: 10px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            color: #8996a8;
+            margin-top: 17px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #b8c6d9;
             text-transform: uppercase;
         }
 
@@ -149,13 +232,17 @@
                 padding: 20px 6%;
             }
 
+            main {
+                padding: 45px 12px;
+            }
+
             .countdown {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 12px;
             }
 
             .time-box {
-                padding: 25px 10px;
+                padding: 22px 5px 18px;
             }
 
             h1 {
@@ -163,7 +250,23 @@
             }
 
             .subtitle {
-                margin-bottom: 35px;
+                margin-bottom: 38px;
+            }
+
+            .digit {
+                width: clamp(27px, 9vw, 42px);
+                height: clamp(43px, 14vw, 62px);
+                font-size: clamp(30px, 9vw, 43px);
+            }
+
+            .digits {
+                gap: 3px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flipping {
+                animation-duration: 0.01ms;
             }
         }
     </style>
@@ -189,22 +292,22 @@
             <div class="countdown" id="countdown">
 
                 <div class="time-box">
-                    <div class="number" id="days">00</div>
+                    <div class="digits" id="days"></div>
                     <div class="label">Days</div>
                 </div>
 
                 <div class="time-box">
-                    <div class="number" id="hours">00</div>
+                    <div class="digits" id="hours"></div>
                     <div class="label">Hours</div>
                 </div>
 
                 <div class="time-box">
-                    <div class="number" id="minutes">00</div>
+                    <div class="digits" id="minutes"></div>
                     <div class="label">Minutes</div>
                 </div>
 
                 <div class="time-box">
-                    <div class="number" id="seconds">00</div>
+                    <div class="digits" id="seconds"></div>
                     <div class="label">Seconds</div>
                 </div>
 
@@ -224,22 +327,23 @@
     </footer>
 
     <script>
+
         // ======================================
         // WEBSITE OWNER SETTINGS
-        // Change these two values to set the countdown
         // ======================================
 
         const eventName = "Something exciting";
 
         // UK local time: YYYY-MM-DDTHH:MM:SS
         const targetDate = new Date("2026-12-14T09:00:00");
+
+        // Redirect if launch date has already passed
         if (new Date() >= targetDate) {
-             window.location.href = "launch.html";
+            window.location.href = "launch.html";
         }
 
         // ======================================
-        // COUNTDOWN FUNCTION
-        // No need to edit anything below this line
+        // SPLIT-FLAP DISPLAY
         // ======================================
 
         document.getElementById("eventName").textContent = eventName;
@@ -255,7 +359,102 @@
                 timeZone: "Europe/London"
             });
 
+        const digitDisplays = {};
+
+        function createDigit(container, initialValue) {
+
+            const digit = document.createElement("div");
+            digit.className = "digit";
+
+            const top = document.createElement("div");
+            top.className = "half top";
+            top.textContent = initialValue;
+
+            const bottom = document.createElement("div");
+            bottom.className = "half bottom";
+            bottom.textContent = initialValue;
+
+            digit.appendChild(top);
+            digit.appendChild(bottom);
+
+            container.appendChild(digit);
+
+            return {
+                element: digit,
+                top: top,
+                bottom: bottom,
+                current: initialValue,
+                animating: false
+            };
+        }
+
+        function createDisplay(id, initialValue) {
+
+            const container = document.getElementById(id);
+            container.innerHTML = "";
+
+            digitDisplays[id] = [];
+
+            for (const character of initialValue) {
+                digitDisplays[id].push(
+                    createDigit(container, character)
+                );
+            }
+        }
+
+        function flipDigit(digit, nextValue) {
+
+            if (digit.current === nextValue || digit.animating) {
+                return;
+            }
+
+            digit.animating = true;
+
+            const flap = document.createElement("div");
+            flap.className = "flap";
+
+            const front = document.createElement("div");
+            front.className = "flap-face";
+            front.textContent = digit.current;
+
+            const back = document.createElement("div");
+            back.className = "flap-face flap-back";
+            back.textContent = nextValue;
+
+            flap.appendChild(front);
+            flap.appendChild(back);
+
+            digit.element.appendChild(flap);
+
+            // The bottom half changes as the flap turns.
+            digit.bottom.textContent = nextValue;
+
+            flap.addEventListener("animationend", () => {
+
+                digit.top.textContent = nextValue;
+                digit.current = nextValue;
+
+                flap.remove();
+                digit.animating = false;
+
+            }, { once: true });
+        }
+
+        function updateDisplay(id, value) {
+
+            const digits = digitDisplays[id];
+
+            for (let i = 0; i < value.length; i++) {
+                flipDigit(digits[i], value[i]);
+            }
+        }
+
+        // ======================================
+        // COUNTDOWN FUNCTION
+        // ======================================
+
         function updateCountdown() {
+
             const now = new Date();
             const difference = targetDate.getTime() - now.getTime();
 
@@ -266,19 +465,49 @@
                 return;
             }
 
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((difference / (1000 * 60)) % 60);
-            const seconds = Math.floor((difference / 1000) % 60);
+            const days = Math.floor(
+                difference / (1000 * 60 * 60 * 24)
+            );
 
-            document.getElementById("days").textContent = String(days).padStart(2, "0");
-            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+            const hours = Math.floor(
+                (difference / (1000 * 60 * 60)) % 24
+            );
+
+            const minutes = Math.floor(
+                (difference / (1000 * 60)) % 60
+            );
+
+            const seconds = Math.floor(
+                (difference / 1000) % 60
+            );
+
+            const values = {
+                days: String(days).padStart(3, "0"),
+                hours: String(hours).padStart(2, "0"),
+                minutes: String(minutes).padStart(2, "0"),
+                seconds: String(seconds).padStart(2, "0")
+            };
+
+            // Create the displays on first run.
+            if (!digitDisplays.days) {
+
+                for (const [id, value] of Object.entries(values)) {
+                    createDisplay(id, value);
+                }
+
+            } else {
+
+                // Update each individual digit.
+                for (const [id, value] of Object.entries(values)) {
+                    updateDisplay(id, value);
+                }
+
+            }
         }
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
+
     </script>
 
 </body>
