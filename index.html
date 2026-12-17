@@ -4,1467 +4,825 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101522">
-<title>The Curiosity Lab | Jamed</title>
+<title>Jamed</title>
+<meta name="description" content="Jamed is a space for ideas, creativity, technology and possibility.">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --ink: #101522;
-  --blue: #315de8;
-  --muted: #7a8496;
-  --paper: #f4f6fa;
-  --line: #e3e7ef;
-  --green: #76d6a5;
+    --bg: #f5f6f8;
+    --dark: #101522;
+    --blue: #315de8;
+    --muted: #737b8c;
+    --white: #ffffff;
 }
 
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-.site-nav {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 1180px;
-  width: 90%;
-  margin: auto;
+.container {
+    width: min(1160px, 88%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .logo {
-  font: 700 29px 'Space Grotesk';
-  letter-spacing: -2px;
-  text-decoration: none;
-  color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -2px;
 }
 
 .logo span {
-  color: var(--blue);
+    color: var(--blue);
 }
 
-.nav-note {
-  font-size: 12px;
-  color: var(--muted);
-  letter-spacing: 1.5px;
-  font-weight: 700;
+.nav-links {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-main {
-  max-width: 1180px;
-  width: 90%;
-  margin: auto;
-  padding: 55px 0 90px;
+.nav-links a {
+    transition: color .2s;
 }
 
-.kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.8px;
-  color: var(--blue);
+.nav-links a:hover {
+    color: var(--blue);
 }
 
-h1 {
-  font: 600 clamp(42px, 7vw, 76px)/1.02 'Space Grotesk';
-  letter-spacing: -4px;
-  max-width: 800px;
-  margin: 18px 0;
+.nav-contact {
+    background: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
 }
 
-h1 span {
-  color: var(--blue);
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.intro {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #667084;
-  max-width: 660px;
-  margin-bottom: 35px;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 90px 0;
 }
 
-/* MAIN SIMULATOR */
-
-.lab-shell {
-  background: #101522;
-  color: white;
-  border-radius: 25px;
-  padding: 24px;
-  box-shadow: 0 24px 70px #1a2a4b18;
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--blue);
+    margin-bottom: 30px;
 }
 
-.lab-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 20px;
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(60px, 8vw, 108px);
+    line-height: .99;
+    letter-spacing: -7px;
+    font-weight: 600;
 }
 
-.lab-label {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #9eabc2;
-  font-weight: 700;
+.hero h1 span {
+    color: var(--blue);
 }
 
-.live-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #b8c5d9;
-  font-size: 11px;
+.hero-description {
+    margin-top: 32px;
+    max-width: 460px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
 }
 
-.live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 12px #76d6a5;
+.hero-actions {
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
 }
 
-.lab-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(260px, .8fr);
-  gap: 18px;
+.primary-btn {
+    display: inline-block;
+    padding: 16px 25px;
+    background: var(--blue);
+    color: white;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform .25s, box-shadow .25s;
 }
 
-.dish-panel,
-.side-panel {
-  background: #171f30;
-  border: 1px solid #2a354a;
-  border-radius: 18px;
-  padding: 18px;
-  min-width: 0;
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #315de83d;
 }
 
-.panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+.text-link {
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.panel-heading h2,
-.side-panel h2,
-.graph-head h2 {
-  font: 600 17px 'Space Grotesk';
-  margin: 0;
+.text-link:hover {
+    color: var(--blue);
 }
 
-.small-muted {
-  font-size: 11px;
-  color: #8e9bb0;
+/* HERO GRAPHIC */
+
+.graphic {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 570px;
+    height: 570px;
+    pointer-events: none;
 }
 
-/* PETRI DISH */
-
-.dish-wrap {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 370px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: radial-gradient(
-    ellipse at center,
-    #202e46 0%,
-    #151e2e 68%,
-    #131b29 100%
-  );
+.orbit {
+    position: absolute;
+    inset: 40px;
+    border: 1px solid #dce0e9;
+    border-radius: 50%;
+    animation: rotate 35s linear infinite;
 }
 
-#petri {
-  width: min(100%, 520px);
-  height: auto;
-  display: block;
-  touch-action: none;
+.orbit.two {
+    inset: 100px;
+    animation-direction: reverse;
+    border-style: dashed;
 }
 
-.dish-hint {
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #8391a8;
-  font-size: 11px;
-  pointer-events: none;
+.orbit.three {
+    inset: 160px;
 }
 
-/* STATISTICS */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  margin-top: 13px;
+.core {
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #315de8, #7996ff);
+    border-radius: 42px;
+    transform-origin: center;
+    box-shadow: 0 25px 70px #315de850;
+    animation: float 5s ease-in-out infinite;
 }
 
-.stat {
-  background: #202a3c;
-  border-radius: 11px;
-  padding: 12px;
+.core::after {
+    content: "J";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk';
+    font-size: 85px;
+    color: white;
+    font-weight: 600;
 }
 
-.stat-label {
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #93a0b5;
-  text-transform: uppercase;
+.dot {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e6b95c;
 }
 
-.stat-value {
-  font: 600 21px 'Space Grotesk';
-  margin-top: 5px;
-  color: white;
+.dot.one { top: 70px; left: 120px; }
+.dot.two { right: 80px; top: 180px; background: #315de8; }
+.dot.three { bottom: 65px; left: 180px; background: #b5c4df; }
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
 }
 
-.stat-value em {
-  font: 500 10px 'DM Sans';
-  color: #9eabc0;
-  font-style: normal;
+@keyframes float {
+    0%,100% { margin-top: 0; }
+    50% { margin-top: -18px; }
 }
 
-/* FACTORS */
+/* TICKER */
 
-.side-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
+.led-display {
+    background: #101114;
+    padding: 25px 40px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+    position: relative;
 }
 
-.explain {
-  font-size: 12px;
-  line-height: 1.6;
-  color: #9eabc0;
-  margin: -9px 0 0;
+.led-word {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: #f5b942;
+    text-shadow: 0 0 8px #f5b942, 0 0 20px #f5b942;
+    animation: ledReveal 0.8s ease;
 }
 
-.factor-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
+@keyframes ledReveal {
+    0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
 }
 
-.factor {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  text-align: left;
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid #344158;
-  background: #202a3c;
-  color: white;
-  min-height: 66px;
-  transition: .18s;
+/* SECTION INTRO */
+
+.section {
+    padding: 115px 0;
 }
 
-.factor:hover,
-.factor:focus-visible {
-  border-color: #91a8ff;
-  background: #273653;
-  transform: translateY(-2px);
-  outline: none;
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 55px;
+    gap: 30px;
 }
 
-.factor-icon {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: #303d55;
-  font-size: 18px;
-  flex: none;
+.section-label {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
 }
 
-.factor strong {
-  display: block;
-  font-size: 11px;
+.section-heading h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(38px, 5vw, 58px);
+    letter-spacing: -3px;
+    line-height: 1.1;
 }
 
-.factor small {
-  display: block;
-  color: #9eabc0;
-  font-size: 9px;
-  margin-top: 3px;
+.section-heading p {
+    color: var(--muted);
+    max-width: 300px;
+    line-height: 1.7;
+    font-size: 14px;
 }
 
-.factor-count {
-  position: absolute;
-  right: 7px;
-  top: 6px;
-  font-size: 9px;
-  color: #8e9bb0;
+/* PROJECTS */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
 }
 
-.factor-help {
-  font-size: 10px;
-  color: #8290a6;
-  line-height: 1.5;
-  margin: -8px 0 0;
+.project {
+    min-height: 310px;
+    padding: 32px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform .3s;
 }
 
-/* CONTROLS */
-
-.control-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+.project:hover {
+    transform: translateY(-7px);
 }
 
-.control {
-  border: 0;
-  border-radius: 30px;
-  padding: 11px 16px;
-  font-size: 11px;
-  font-weight: 700;
-  background: var(--blue);
-  color: white;
+.project:nth-child(1) { background: #e2e9ff; }
+.project:nth-child(2) { background: #e5e9ed; }
+.project:nth-child(3) { background: #e9e3d7; }
+.project:nth-child(4) { background: #dcebe7; }
+
+.project-number {
+    font-size: 12px;
+    color: #6f7787;
+    letter-spacing: 2px;
 }
 
-.control.secondary {
-  background: #29354a;
-  color: #dce5f4;
-  border: 1px solid #3b4961;
+.project-symbol {
+    position: absolute;
+    right: 35px;
+    top: 35px;
+    font-size: 85px;
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    opacity: .13;
+    transition: transform .4s;
 }
 
-.control:hover {
-  filter: brightness(1.12);
+.project:hover .project-symbol {
+    transform: rotate(-12deg) scale(1.15);
 }
 
-.speed-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #9eabc0;
-  font-size: 11px;
+.project h3 {
+    font-family: 'Space Grotesk';
+    font-size: 35px;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
 }
 
-.speed-row select {
-  background: #202a3c;
-  color: white;
-  border: 1px solid #3b4961;
-  border-radius: 8px;
-  padding: 7px;
+.project p {
+    color: #626b7b;
+    font-size: 14px;
+    max-width: 290px;
+    line-height: 1.7;
 }
 
-.status {
-  font-size: 12px;
-  line-height: 1.6;
-  color: #aebbd0;
-  background: #202a3c;
-  border-radius: 12px;
-  padding: 12px;
+.project-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.status strong {
-  color: white;
+.project-arrow {
+    width: 43px;
+    height: 43px;
+    background: #ffffffa8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transition: background .2s, transform .2s;
 }
 
-.phase-tag {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: #263b68;
-  color: #b9c9ff;
-  font-size: 9px;
-  letter-spacing: 1px;
-  font-weight: 700;
-  margin-bottom: 9px;
+.project:hover .project-arrow {
+    background: white;
+    transform: rotate(45deg);
 }
 
-/* GRAPH */
+/* STATEMENT */
 
-.graph-panel {
-  margin-top: 18px;
-  background: #171f30;
-  border: 1px solid #2a354a;
-  border-radius: 18px;
-  padding: 18px;
+.statement {
+    background: var(--dark);
+    color: white;
+    padding: 125px 0;
+    position: relative;
+    overflow: hidden;
 }
 
-.graph-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+.statement-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
 }
 
-#growthChart {
-  width: 100%;
-  height: 180px;
-  display: block;
+.statement h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(43px, 6vw, 76px);
+    letter-spacing: -4px;
+    line-height: 1.1;
 }
 
-.legend {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 10px;
-  color: #9eabc0;
+.statement h2 span {
+    color: #819dff;
 }
 
-.legend span::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #7e9bff;
-  margin-right: 6px;
+.statement p {
+    margin-top: 35px;
+    color: #aab3c5;
+    max-width: 500px;
+    line-height: 1.9;
+    font-size: 15px;
 }
 
-.legend span:last-child::before {
-  background: #76d6a5;
+.statement-decoration {
+    position: absolute;
+    right: -130px;
+    bottom: -260px;
+    width: 600px;
+    height: 600px;
+    border: 1px solid #ffffff15;
+    border-radius: 50%;
+    box-shadow: 0 0 0 65px #ffffff08, 0 0 0 130px #ffffff05;
 }
 
-.note {
-  font-size: 11px;
-  color: #7a8496;
-  line-height: 1.7;
-  margin: 20px 2px 0;
+/* EXPLORE */
+
+.explore {
+    padding: 120px 0;
 }
 
-.note strong {
-  color: #596477;
+.explore-box {
+    background: #e5eaff;
+    border-radius: 25px;
+    padding: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
 }
+
+.explore h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(35px, 5vw, 55px);
+    letter-spacing: -3px;
+}
+
+.explore p {
+    color: #687287;
+    margin-top: 15px;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+/* FOOTER */
 
 footer {
-  border-top: 1px solid var(--line);
-  padding: 25px 5%;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  color: #8790a0;
-  font-size: 11px;
+    background: var(--dark);
+    color: white;
+    padding: 55px 0 30px;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-  .lab-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .dish-wrap {
-    min-height: 300px;
-  }
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 50px;
 }
 
-@media(max-width:560px) {
-  main {
-    padding-top: 35px;
-  }
-
-  .lab-shell {
-    padding: 13px;
-    border-radius: 18px;
-  }
-
-  .dish-panel,
-  .side-panel,
-  .graph-panel {
-    padding: 13px;
-  }
-
-  .stats {
-    gap: 6px;
-  }
-
-  .stat {
-    padding: 9px;
-  }
-
-  .stat-value {
-    font-size: 17px;
-  }
-
-  .dish-wrap {
-    min-height: 260px;
-  }
-
-  footer {
-    flex-direction: column;
-  }
-
-  h1 {
-    letter-spacing: -2.5px;
-  }
+.footer-logo {
+    font-family: 'Space Grotesk';
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -3px;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+.footer-logo span {
+    color: #819dff;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    font-size: 12px;
+    color: #aab3c5;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff18;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: #818b9d;
+    font-size: 11px;
+}
+
+/* REVEAL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .nav-links { gap: 15px; }
+    .nav-links a:not(.nav-contact) { display: none; }
+
+    .hero { min-height: 650px; }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .graphic {
+        opacity: .22;
+        right: -300px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin-top: 20px;
+    }
+
+    .explore-box {
+        padding: 40px 30px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header class="site-nav">
-  <a class="logo" href="#">jamed<span>.</span></a>
-  <div class="nav-note">THE CURIOSITY LAB</div>
-</header>
+<!-- NAVIGATION -->
+<div class="container">
+<nav>
+    <a href="#" class="logo">jamed<span>.</span></a>
 
-<main>
-
-  <div class="kicker">
-    JAMED / CURIOSITY LAB / EXPERIMENT 001
-  </div>
-
-  <h1>
-    How fast can life <span>multiply?</span>
-  </h1>
-
-  <p class="intro">
-    A tiny population. A changing environment. See how
-    conditions can influence bacterial growth in this
-    simplified interactive model. Add factors, run the
-    clock and watch the population curve respond.
-  </p>
-
-  <section class="lab-shell">
-
-    <div class="lab-top">
-      <div class="lab-label">
-        BACTERIAL GROWTH SIMULATOR
-      </div>
-
-      <div class="live-indicator">
-        <span class="live-dot" id="liveDot"></span>
-        <span id="runState">SIMULATION RUNNING</span>
-      </div>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#explore">Explore</a>
+        <a href="mailto:hello@jamed.co.uk" class="nav-contact">Get in touch ↗</a>
     </div>
+</nav>
+</div>
 
-    <div class="lab-grid">
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+    <div class="hero-content">
+        <div class="eyebrow">INDEPENDENTLY CURIOUS. ALWAYS CREATING.</div>
 
-      <!-- PETRI DISH -->
+        <h1>
+            Ideas deserve<br>
+            somewhere <span>to go.</span>
+        </h1>
 
-      <section class="dish-panel">
-
-        <div class="panel-heading">
-          <h2>01 / The petri dish</h2>
-          <span class="small-muted">Illustrative culture</span>
-        </div>
-
-        <div class="dish-wrap" id="dishDrop">
-
-          <canvas
-            id="petri"
-            width="700"
-            height="500">
-          </canvas>
-
-          <div class="dish-hint">
-            Drop a factor here, or select one from the panel
-          </div>
-
-        </div>
-
-        <div class="stats">
-
-          <div class="stat">
-            <div class="stat-label">Viable population</div>
-            <div class="stat-value" id="population">
-              100 <em>cells</em>
-            </div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-label">Elapsed time</div>
-            <div class="stat-value" id="elapsed">00:00</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-label">Growth rate</div>
-            <div class="stat-value" id="rate">
-              +0.00<em>%/min</em>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- FACTORS -->
-
-      <aside class="side-panel">
-
-        <h2>02 / Change the environment</h2>
-
-        <p class="explain">
-          Drag a factor into the dish, or tap it to add it.
-          Each factor changes one or more assumptions in
-          the model.
+        <p class="hero-description">
+            Exploring ideas, building things and creating possibilities.
+            A space for curiosity, creativity and whatever comes next.
         </p>
 
-        <div class="factor-list">
-
-          <button class="factor" draggable="true"
-            data-factor="nutrients">
-            <span class="factor-icon">🍬</span>
-            <span>
-              <strong>Nutrients</strong>
-              <small>More resources</small>
-            </span>
-          </button>
-
-          <button class="factor" draggable="true"
-            data-factor="cold">
-            <span class="factor-icon">❄️</span>
-            <span>
-              <strong>Cold</strong>
-              <small>Slower division</small>
-            </span>
-          </button>
-
-          <button class="factor" draggable="true"
-            data-factor="warm">
-            <span class="factor-icon">🌡️</span>
-            <span>
-              <strong>Warmth</strong>
-              <small>Changes growth</small>
-            </span>
-          </button>
-
-          <button class="factor" draggable="true"
-            data-factor="acid">
-            <span class="factor-icon">🧪</span>
-            <span>
-              <strong>Low pH</strong>
-              <small>Environmental stress</small>
-            </span>
-          </button>
-
-          <button class="factor" draggable="true"
-            data-factor="water">
-            <span class="factor-icon">💧</span>
-            <span>
-              <strong>Water</strong>
-              <small>More availability</small>
-            </span>
-          </button>
-
-          <button class="factor" draggable="true"
-            data-factor="antimicrobial">
-            <span class="factor-icon">🛡️</span>
-            <span>
-              <strong>Antimicrobial</strong>
-              <small>Reduces susceptible cells</small>
-            </span>
-          </button>
-
+        <div class="hero-actions">
+            <a href="#projects" class="primary-btn">Discover Jamed ↗</a>
+            <a href="#about" class="text-link">A little about us ↓</a>
         </div>
+    </div>
+</div>
 
-        <p class="factor-help">
-          Factors are simplified, reversible environmental
-          modifiers, not real treatment or laboratory instructions.
+<div class="graphic">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="core"></div>
+    <div class="dot one"></div>
+    <div class="dot two"></div>
+    <div class="dot three"></div>
+</div>
+</section>
+
+<!-- TICKER -->
+<div class="led-display">
+    <div class="led-word" id="ledWord">THINK</div>
+</div>
+<!-- PROJECTS -->
+<section class="section container" id="projects">
+
+    <div class="section-heading reveal">
+        <div>
+            <div class="section-label">01 / WHAT WE DO</div>
+            <h2>Ideas in motion.</h2>
+        </div>
+        <p>
+            Different interests. Different disciplines.
+            One place to bring ideas to life.
         </p>
-
-        <div class="control-row">
-          <button class="control" id="toggle">Ⅱ Pause</button>
-          <button class="control secondary" id="reset">↺ Reset</button>
-        </div>
-
-        <label class="speed-row">
-          Simulation speed
-
-          <select id="speed">
-            <option value="1">1× real-time model</option>
-            <option value="3" selected>3× faster</option>
-            <option value="8">8× faster</option>
-            <option value="20">20× faster</option>
-          </select>
-        </label>
-
-        <div class="status" aria-live="polite">
-          <span class="phase-tag" id="phase">LAG PHASE</span>
-
-          <div id="explanation">
-            <strong>Getting established.</strong>
-            Cells are adapting to their environment before
-            rapid population growth begins.
-          </div>
-        </div>
-
-      </aside>
-
     </div>
 
-    <!-- GRAPH -->
+    <div class="projects">
 
-    <section class="graph-panel">
+        <a href="#" class="project reveal">
+            <div class="project-number">01 — EDUCATION</div>
+            <div class="project-symbol">Aa</div>
+            <div>
+                <h3>Education</h3>
+                <p>Making learning more engaging, accessible and interesting.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">LEARN DIFFERENTLY</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
 
-      <div class="graph-head">
-        <h2>03 / Population over time</h2>
+        <a href="#" class="project reveal">
+            <div class="project-number">02 — TECHNOLOGY</div>
+            <div class="project-symbol">01</div>
+            <div>
+                <h3>Technology</h3>
+                <p>Building digital tools and experiences that solve problems.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">BUILD WHAT'S NEXT</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
 
-        <div class="legend">
-          <span>Viable cells</span>
-          <span>Environmental capacity</span>
+        <a href="#" class="project reveal">
+            <div class="project-number">03 — EXPERIMENTS</div>
+            <div class="project-symbol">✳</div>
+            <div>
+                <h3>Experiments</h3>
+                <p>Exploring possibilities, testing ideas and trying something new.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">STAY CURIOUS</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
+
+        <a href="#" class="project reveal">
+            <div class="project-number">04 — WHAT'S NEXT</div>
+            <div class="project-symbol">?</div>
+            <div>
+                <h3>Coming next.</h3>
+                <p>Not every idea has a destination. That's part of the fun.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">WATCH THIS SPACE</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="statement" id="about">
+    <div class="container">
+        <div class="statement-content reveal">
+            <div class="section-label">02 / THE THINKING</div>
+
+            <h2>
+                We don't think everything
+                needs to have been
+                <span>done before.</span>
+            </h2>
+
+            <p>
+                Sometimes the best ideas start with a simple question:
+                what if?
+
+                Jamed is a place to explore those questions.
+                To think differently, experiment, create and turn
+                interesting ideas into something real.
+            </p>
         </div>
-      </div>
+    </div>
+    <div class="statement-decoration"></div>
+</section>
 
-      <canvas id="growthChart" width="1000" height="240"></canvas>
+<!-- EXPLORE -->
+<section class="explore container" id="explore">
+    <div class="explore-box reveal">
+        <div>
+            <div class="section-label">03 / THE NEXT CHAPTER</div>
+            <h2>Something is<br>always in the making.</h2>
+            <p>
+                There's always another idea to explore,
+                another problem to solve and something
+                new around the corner.
+            </p>
+        </div>
 
-    </section>
+        <a href="mailto:hello@jamed.co.uk" class="primary-btn">
+            Say hello ↗
+        </a>
+    </div>
+</section>
 
-  </section>
-
-  <p class="note">
-    <strong>Science note:</strong>
-    This is a conceptual, generic model inspired by the
-    classic bacterial growth curve: lag, exponential,
-    stationary and decline phases. It is not calibrated
-    to a named species or a specific study. Actual growth
-    depends on organism, strain, medium, temperature, pH,
-    oxygen, water activity and many other conditions.
-    The factor effects here are illustrative, not clinical
-    or predictive.
-  </p>
-
-</main>
-
+<!-- FOOTER -->
 <footer>
-  <span>© 2026 Jamed</span>
-  <span>Curiosity drives us. Creativity moves us.</span>
+<div class="container">
+
+    <div class="footer-top">
+        <a href="#" class="footer-logo">jamed<span>.</span></a>
+
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#explore">Explore</a>
+            <a href="mailto:hello@jamed.co.uk">Contact</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 Jamed. All rights reserved.</span>
+        <span>Curiosity drives us. Creativity moves us.</span>
+    </div>
+
+</div>
 </footer>
 
 <script>
-
-const dish = document.getElementById('petri');
-const ctx = dish.getContext('2d');
-
-const chart = document.getElementById('growthChart');
-const gctx = chart.getContext('2d');
-
-const base = {
-  rate: 0.075,
-  capacity: 12000,
-  stress: 0,
-  nutrient: 1,
-  hydration: 1
-};
-
-const factors = {
-
-  nutrients: {
-    label: 'Nutrients',
-    detail: 'Resource availability increased. The model raises its environmental carrying capacity.',
-    apply: s => {
-      s.nutrient = Math.min(2.2, s.nutrient + 0.35);
-      s.capacity = Math.min(30000, s.capacity + 3500);
-    }
-  },
-
-  cold: {
-    label: 'Cold',
-    detail: 'Lower temperature is represented as slower population growth.',
-    apply: s => {
-      s.rate = Math.max(0.008, s.rate * 0.55);
-    }
-  },
-
-  warm: {
-    label: 'Warmth',
-    detail: 'Temperature has moved closer to this model’s assumed optimum, increasing growth.',
-    apply: s => {
-      s.rate = Math.min(0.16, s.rate * 1.25);
-    }
-  },
-
-  acid: {
-    label: 'Low pH',
-    detail: 'An acidic environment adds stress and reduces the model’s net growth rate.',
-    apply: s => {
-      s.stress = Math.min(0.09, s.stress + 0.035);
-      s.rate = Math.max(0.008, s.rate * 0.78);
-    }
-  },
-
-  water: {
-    label: 'Water',
-    detail: 'Greater water availability is represented as improved resource access.',
-    apply: s => {
-      s.hydration = Math.min(1.8, s.hydration + 0.25);
-      s.capacity = Math.min(30000, s.capacity + 1800);
-    }
-  },
-
-  antimicrobial: {
-    label: 'Antimicrobial',
-    detail: 'The model applies a one-off reduction in viable cells and a temporary growth penalty.',
-    apply: (s, sim) => {
-      sim.population = Math.max(1, sim.population * 0.58);
-      s.rate = Math.max(0.005, s.rate * 0.65);
-      s.stress = Math.min(0.12, s.stress + 0.02);
-    }
-  }
-
-};
-
-let sim;
-let lastFrame = 0;
-let bacteria = [];
-
-/* CREATE BACTERIA */
-
-function makeBacteria(n = 90) {
-
-  bacteria = [];
-
-  for (let i = 0; i < n; i++) {
-
-    const a = Math.random() * Math.PI * 2;
-    const r = Math.sqrt(Math.random()) * 0.78;
-
-    bacteria.push({
-      x: 350 + Math.cos(a) * r * 205,
-      y: 250 + Math.sin(a) * r * 145,
-      angle: Math.random() * Math.PI * 2,
-      phase: Math.random() * 6.28
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
     });
-
-  }
-
-}
-
-/* RESET */
-
-function reset() {
-
-  sim = {
-    population: 100,
-    time: 0,
-    settings: {...base},
-    history: [{t: 0, p: 100}],
-    running: true,
-    factorCounts: {},
-    growth: 0
-  };
-
-  makeBacteria();
-
-  updateUI();
-
-  document.getElementById('toggle').textContent = 'Ⅱ Pause';
-  document.getElementById('runState').textContent = 'SIMULATION RUNNING';
-  document.getElementById('liveDot').style.background = '#76d6a5';
-
-}
-
-/* GROWTH PHASE */
-
-function phaseAt() {
-
-  const p = sim.population;
-  const cap = sim.settings.capacity;
-
-  if (sim.time < 5) {
-    return [
-      'LAG PHASE',
-      '<strong>Getting established.</strong> Cells are adapting to their environment before rapid population growth begins.'
-    ];
-  }
-
-  if (p < cap * 0.78) {
-    return [
-      'EXPONENTIAL PHASE',
-      '<strong>Rapid multiplication.</strong> Resources are available and the population is increasing.'
-    ];
-  }
-
-  if (p < cap * 1.02) {
-    return [
-      'STATIONARY PHASE',
-      '<strong>Growth is levelling off.</strong> The model approaches its environmental carrying capacity.'
-    ];
-  }
-
-  return [
-    'DECLINE PHASE',
-    '<strong>Population is falling.</strong> In this simplified model, accumulated stress and resource limits outweigh new growth.'
-  ];
-
-}
-
-/* SIMULATION CALCULATION */
-
-function step(dt) {
-
-  const s = sim.settings;
-
-  const lag = sim.time < 5
-    ? 0.12 + 0.88 * (sim.time / 5)
-    : 1;
-
-  const crowd = Math.max(
-    0,
-    1 - sim.population / s.capacity
-  );
-
-  const stressPenalty = Math.max(
-    0.08,
-    1 - s.stress -
-    (sim.population / s.capacity > 0.92 ? 0.08 : 0)
-  );
-
-  const netRate =
-    s.rate *
-    lag *
-    s.nutrient *
-    s.hydration *
-    crowd *
-    stressPenalty;
-
-  const decline = sim.population > s.capacity * 0.98
-    ? (sim.population - s.capacity) * 0.0015
-    : 0;
-
-  const dP = (
-    sim.population * netRate - decline
-  ) * dt;
-
-  sim.population = Math.max(
-    1,
-    Math.min(50000, sim.population + dP)
-  );
-
-  sim.growth = netRate;
-
-  sim.time += dt;
-
-  if (
-    sim.history.length === 0 ||
-    sim.time - sim.history[sim.history.length - 1].t >= 1
-  ) {
-
-    sim.history.push({
-      t: sim.time,
-      p: sim.population
-    });
-
-    if (sim.history.length > 240) {
-      sim.history.shift();
-    }
-
-  }
-
-}
-
-/* FORMAT NUMBERS */
-
-function fmt(n) {
-
-  if (n >= 1000000) {
-    return (n / 1000000).toFixed(2) + 'm';
-  }
-
-  if (n >= 10000) {
-    return (n / 1000).toFixed(1) + 'k';
-  }
-
-  return Math.round(n).toLocaleString('en-GB');
-
-}
-
-function timeFmt(t) {
-
-  const m = Math.floor(t / 60);
-  const s = Math.floor(t % 60);
-
-  return String(m).padStart(2, '0') +
-    ':' +
-    String(s).padStart(2, '0');
-
-}
-
-/* UPDATE DISPLAY */
-
-function updateUI() {
-
-  document.getElementById('population').innerHTML =
-    fmt(sim.population) + ' <em>cells</em>';
-
-  document.getElementById('elapsed').textContent =
-    timeFmt(sim.time);
-
-  document.getElementById('rate').innerHTML =
-    '+' + (sim.growth * 100).toFixed(2) + '<em>%/min</em>';
-
-  const [phase, explain] = phaseAt();
-
-  document.getElementById('phase').textContent = phase;
-
-  document.querySelectorAll('.factor').forEach(btn => {
-
-    const count = sim.factorCounts[btn.dataset.factor] || 0;
-
-    let badge = btn.querySelector('.factor-count');
-
-    if (count && !badge) {
-      badge = document.createElement('span');
-      badge.className = 'factor-count';
-      btn.appendChild(badge);
-    }
-
-    if (badge) {
-      badge.textContent = count ? '×' + count : '';
-    }
-
-  });
-
-  if (!sim.lastFactor) {
-    document.getElementById('explanation').innerHTML = explain;
-  }
-
-}
-
-/* ADD ENVIRONMENTAL FACTOR */
-
-function addFactor(key) {
-
-  const f = factors[key];
-
-  if (!f) return;
-
-  f.apply(sim.settings, sim);
-
-  sim.factorCounts[key] =
-    (sim.factorCounts[key] || 0) + 1;
-
-  sim.lastFactor = f.detail;
-
-  sim.history.push({
-    t: sim.time,
-    p: sim.population
-  });
-
-  document.getElementById('explanation').innerHTML =
-    '<strong>' + f.label + ' added.</strong> ' + f.detail;
-
-  updateUI();
-
-}
-
-/* DRAW PETRI DISH */
-
-function drawDish() {
-
-  const w = dish.width;
-  const h = dish.height;
-
-  ctx.clearRect(0, 0, w, h);
-
-  ctx.save();
-
-  // Glass dish
-  ctx.beginPath();
-  ctx.ellipse(350, 250, 260, 205, 0, 0, Math.PI * 2);
-
-  ctx.fillStyle = 'rgba(107,151,205,.045)';
-  ctx.fill();
-
-  ctx.strokeStyle = 'rgba(165,195,235,.45)';
-  ctx.lineWidth = 5;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.ellipse(350, 250, 247, 192, 0, 0, Math.PI * 2);
-
-  ctx.strokeStyle = 'rgba(165,195,235,.12)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Colonies
-  const density = Math.min(
-    1,
-    Math.log10(sim.population + 1) / 4.5
-  );
-
-  const colonyCount = Math.min(
-    300,
-    Math.floor(35 + density * 250)
-  );
-
-  for (let i = 0; i < colonyCount; i++) {
-
-    const a = i * 2.39996;
-    const r = Math.sqrt((i + 0.5) / colonyCount) * 0.87;
-
-    const x = 350 + Math.cos(a) * r * 225;
-    const y = 250 + Math.sin(a) * r * 170;
-
-    const size = 2.5 + ((i * 7) % 5) * 0.45;
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-      x, y,
-      size * 1.55,
-      size * 0.72,
-      a,
-      0,
-      Math.PI * 2
-    );
-
-    ctx.fillStyle = i % 7 === 0
-      ? 'rgba(118,214,165,.85)'
-      : 'rgba(120,169,255,.75)';
-
-    ctx.fill();
-
-  }
-
-  // Moving individual bacteria
-  const visible = Math.min(
-    90,
-    Math.max(8, Math.floor(8 + Math.log10(sim.population + 1) * 18))
-  );
-
-  for (let i = 0; i < visible; i++) {
-
-    const b = bacteria[i];
-
-    b.phase += 0.012;
-
-    const drift = Math.sin(b.phase) * 2;
-
-    const x = b.x + drift;
-    const y = b.y + Math.cos(b.phase * 0.8) * 2;
-
-    ctx.save();
-
-    ctx.translate(x, y);
-    ctx.rotate(b.angle + Math.sin(b.phase) * 0.12);
-
-    ctx.beginPath();
-    ctx.roundRect(-7, -2.4, 14, 4.8, 2.4);
-
-    ctx.fillStyle = i % 4 === 0
-      ? '#a7f0c8'
-      : '#91b6ff';
-
-    ctx.fill();
-
-    ctx.restore();
-
-  }
-
-  // Glass highlight
-  ctx.beginPath();
-  ctx.ellipse(
-    280, 115, 120, 35,
-    -0.3,
-    Math.PI,
-    Math.PI * 1.9
-  );
-
-  ctx.strokeStyle = 'rgba(255,255,255,.10)';
-  ctx.lineWidth = 5;
-  ctx.stroke();
-
-  ctx.restore();
-
-}
-
-/* DRAW GRAPH */
-
-function drawChart() {
-
-  const w = chart.width;
-  const h = chart.height;
-
-  const pad = {
-    l: 55,
-    r: 18,
-    t: 15,
-    b: 35
-  };
-
-  gctx.clearRect(0, 0, w, h);
-
-  gctx.strokeStyle = '#334057';
-  gctx.lineWidth = 1;
-  gctx.fillStyle = '#8e9bb0';
-  gctx.font = '11px DM Sans';
-
-  for (let i = 0; i < 4; i++) {
-
-    const y = pad.t +
-      (h - pad.t - pad.b) * i / 3;
-
-    gctx.beginPath();
-    gctx.moveTo(pad.l, y);
-    gctx.lineTo(w - pad.r, y);
-    gctx.stroke();
-
-    const val = Math.round(
-      (1 - i / 3) * sim.settings.capacity
-    );
-
-    gctx.fillText(fmt(val), 4, y + 4);
-
-  }
-
-  const maxT = Math.max(
-    30,
-    sim.time,
-    sim.history[sim.history.length - 1]?.t || 0
-  );
-
-  const maxP = Math.max(
-    sim.settings.capacity * 1.15,
-    ...sim.history.map(x => x.p),
-    100
-  );
-
-  const xAt = t =>
-    pad.l + (t / maxT) * (w - pad.l - pad.r);
-
-  const yAt = p =>
-    h - pad.b -
-    (p / maxP) * (h - pad.t - pad.b);
-
-  // Environmental capacity line
-  gctx.setLineDash([6, 6]);
-  gctx.strokeStyle = '#76d6a5';
-
-  gctx.beginPath();
-
-  gctx.moveTo(
-    pad.l,
-    yAt(sim.settings.capacity)
-  );
-
-  gctx.lineTo(
-    w - pad.r,
-    yAt(sim.settings.capacity)
-  );
-
-  gctx.stroke();
-  gctx.setLineDash([]);
-
-  // Population line
-  if (sim.history.length > 1) {
-
-    gctx.beginPath();
-
-    sim.history.forEach((d, i) => {
-
-      const x = xAt(d.t);
-      const y = yAt(d.p);
-
-      if (i) {
-        gctx.lineTo(x, y);
-      } else {
-        gctx.moveTo(x, y);
-      }
-
-    });
-
-    gctx.strokeStyle = '#91aaff';
-    gctx.lineWidth = 3;
-    gctx.lineJoin = 'round';
-    gctx.stroke();
-
-    const last = sim.history[sim.history.length - 1];
-
-    gctx.beginPath();
-    gctx.arc(
-      xAt(last.t),
-      yAt(last.p),
-      5,
-      0,
-      Math.PI * 2
-    );
-
-    gctx.fillStyle = '#91aaff';
-    gctx.fill();
-
-  }
-
-  gctx.fillStyle = '#8e9bb0';
-  gctx.fillText('START', pad.l, h - 9);
-  gctx.fillText('TIME →', w - 65, h - 9);
-
-}
-
-/* MAIN ANIMATION LOOP */
-
-function frame(ts) {
-
-  if (!lastFrame) {
-    lastFrame = ts;
-  }
-
-  const raw = Math.min(
-    (ts - lastFrame) / 1000,
-    0.1
-  );
-
-  lastFrame = ts;
-
-  if (sim.running) {
-
-    const speed = Number(
-      document.getElementById('speed').value
-    );
-
-    step(raw * speed * 2.5);
-
-    updateUI();
-
-  }
-
-  drawDish();
-  drawChart();
-
-  requestAnimationFrame(frame);
-
-}
-
-/* PAUSE AND RESUME */
-
-document.getElementById('toggle').addEventListener('click', () => {
-
-  sim.running = !sim.running;
-
-  document.getElementById('toggle').textContent =
-    sim.running ? 'Ⅱ Pause' : '▶ Resume';
-
-  document.getElementById('runState').textContent =
-    sim.running ? 'SIMULATION RUNNING' : 'SIMULATION PAUSED';
-
-  document.getElementById('liveDot').style.background =
-    sim.running ? '#76d6a5' : '#f1c36c';
-
+}, {
+    threshold: 0.12
 });
 
-/* RESET */
-
-document.getElementById('reset').addEventListener(
-  'click',
-  reset
-);
-
-/* FACTOR BUTTONS AND DRAGGING */
-
-document.querySelectorAll('.factor').forEach(btn => {
-
-  btn.addEventListener('click', () => {
-    addFactor(btn.dataset.factor);
-  });
-
-  btn.addEventListener('dragstart', e => {
-
-    e.dataTransfer.setData(
-      'text/plain',
-      btn.dataset.factor
-    );
-
-    e.dataTransfer.effectAllowed = 'copy';
-
-  });
-
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
 });
 
-/* DROP AREA */
+const words = ["THINK", "CREATE", "EXPLORE"];
+let wordIndex = 0;
 
-const drop = document.getElementById('dishDrop');
+const ledWord = document.getElementById("ledWord");
 
-drop.addEventListener('dragover', e => {
+setInterval(() => {
+    wordIndex = (wordIndex + 1) % words.length;
 
-  e.preventDefault();
+    ledWord.style.animation = "none";
+    void ledWord.offsetWidth;
 
-  drop.style.outline = '2px dashed #91aaff';
-
-});
-
-drop.addEventListener('dragleave', () => {
-
-  drop.style.outline = 'none';
-
-});
-
-drop.addEventListener('drop', e => {
-
-  e.preventDefault();
-
-  drop.style.outline = 'none';
-
-  const key = e.dataTransfer.getData('text/plain');
-
-  addFactor(key);
-
-});
-
-/* TOUCH SUPPORT */
-
-let dragging = null;
-
-document.querySelectorAll('.factor').forEach(btn => {
-
-  btn.addEventListener('pointerdown', e => {
-
-    if (e.pointerType === 'touch') {
-      dragging = btn.dataset.factor;
-    }
-
-  });
-
-  btn.addEventListener('pointerup', e => {
-
-    if (!dragging) return;
-
-    const r = drop.getBoundingClientRect();
-
-    if (
-      e.clientX >= r.left &&
-      e.clientX <= r.right &&
-      e.clientY >= r.top &&
-      e.clientY <= r.bottom
-    ) {
-      addFactor(dragging);
-    }
-
-    dragging = null;
-
-  });
-
-});
-
-/* START */
-
-reset();
-requestAnimationFrame(frame);
-
+    ledWord.textContent = words[wordIndex];
+    ledWord.style.animation = "ledReveal 2s ease";
+}, 3000);
 </script>
+
+
 
 </body>
 </html>
