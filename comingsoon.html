@@ -353,10 +353,20 @@ for (let i = 0; i < 15; i++) {
 // ANIMATE DNA
 
 let rotation = 0;
+let previousTime = null;
 
-function animateDNA() {
+function animateDNA(timestamp) {
 
-    rotation += 0.025;
+    if (previousTime === null) {
+        previousTime = timestamp;
+    }
+
+    const deltaTime = Math.min(timestamp - previousTime, 50);
+
+    previousTime = timestamp;
+
+    // Constant rotation speed
+    rotation += deltaTime * 0.0015;
 
     const nodes = dna.querySelectorAll(".dna-pair");
 
@@ -380,7 +390,7 @@ function animateDNA() {
     requestAnimationFrame(animateDNA);
 }
 
-animateDNA();
+requestAnimationFrame(animateDNA);
 
 </script>
 
