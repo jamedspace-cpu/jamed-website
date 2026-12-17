@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon | Jamed</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080e1c;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background glow */
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(45,105,190,0.18), transparent 70%);
+    top: -200px;
+    right: -150px;
+    border-radius: 50%;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(35,170,190,0.12), transparent 70%);
+    bottom: -200px;
+    left: -150px;
+    border-radius: 50%;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    text-align: center;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    animation: fadeIn 1.2s ease forwards;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 75px;
+    color: white;
+}
+
+.logo span {
+    color: #42b9d5;
+}
+
+.tag {
+    color: #42b9d5;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.1;
+    font-weight: 750;
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #42b9d5, #668cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.description {
+    color: #9daabd;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 45px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(66,185,213,0.25);
+    background: rgba(66,185,213,0.07);
+    padding: 12px 22px;
+    border-radius: 50px;
+    color: #b7c9dc;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #42d6a0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #42d6a0;
+    animation: pulse 1.5s infinite;
+}
+
+/* DNA ANIMATION */
+
+.dna-container {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 180px;
+    height: 500px;
+    opacity: 0.65;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.dna-helix {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.dna-pair {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 12px;
+}
+
+.dna-node {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.dna-node.left {
+    background: #42b9d5;
+    box-shadow: 0 0 12px #42b9d5, 0 0 25px rgba(66,185,213,0.5);
+}
+
+.dna-node.right {
+    background: #668cff;
+    box-shadow: 0 0 12px #668cff, 0 0 25px rgba(102,140,255,0.5);
+}
+
+.dna-rung {
+    position: absolute;
+    top: 5px;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, #42b9d5, #668cff);
+    transform-origin: center;
+}
+
+/* DNA PARTICLES */
+
+.dna-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #7ce5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #42b9d5;
+    animation: particleGlow 2s infinite ease-in-out;
+}
+
+/* FOOTER */
+
+.footer {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #536177;
+    font-size: 12px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes particleGlow {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .dna-container {
+        right: -20px;
+        opacity: 0.3;
+        transform: translateY(-50%) scale(0.8);
+    }
+}
+
+@media (max-width: 600px) {
+    .dna-container {
+        right: -65px;
+        opacity: 0.16;
+        transform: translateY(-50%) scale(0.7);
+    }
+
+    .logo {
+        margin-bottom: 55px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .tag {
+        letter-spacing: 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DNA HELIX -->
+<div class="dna-container">
+    <div class="dna-helix" id="dnaHelix"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="logo">JAMED<span>.</span></div>
+
+    <div class="tag">Something new is taking shape</div>
+
+    <h1>
+        Big things are<br>
+        <span>coming soon.</span>
+    </h1>
+
+    <p class="description">
+        We're building something exciting.
+        A new platform, fresh ideas and plenty
+        of opportunities are on their way.
+        Watch this space.
+    </p>
+
+    <div class="status">
+        <div class="dot"></div>
+        CURRENTLY IN DEVELOPMENT
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 JAMED. ALL RIGHTS RESERVED.
+</div>
+
+<!-- DNA ANIMATION SCRIPT -->
+<script>
+
+const dna = document.getElementById("dnaHelix");
+
+const pairs = 32;
+
+// CREATE DNA STRUCTURE
+
+for (let i = 0; i < pairs; i++) {
+
+    const pair = document.createElement("div");
+    pair.className = "dna-pair";
+
+    pair.style.top = `${i * 15}px`;
+
+    const left = document.createElement("div");
+    left.className = "dna-node left";
+
+    const right = document.createElement("div");
+    right.className = "dna-node right";
+
+    const rung = document.createElement("div");
+    rung.className = "dna-rung";
+
+    pair.appendChild(left);
+    pair.appendChild(rung);
+    pair.appendChild(right);
+
+    dna.appendChild(pair);
+}
+
+// CREATE PARTICLES
+
+for (let i = 0; i < 15; i++) {
+
+    const particle = document.createElement("div");
+    particle.className = "dna-particle";
+
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.top = `${Math.random() * 100}%`;
+    particle.style.animationDelay = `${Math.random() * 2}s`;
+
+    dna.appendChild(particle);
+}
+
+// ANIMATE DNA
+
+let rotation = 0;
+
+function animateDNA() {
+
+    rotation += 0.025;
+
+    const nodes = dna.querySelectorAll(".dna-pair");
+
+    nodes.forEach((pair, i) => {
+
+        const wave = Math.sin(i * 0.35 + rotation);
+
+        const left = pair.querySelector(".left");
+        const right = pair.querySelector(".right");
+        const rung = pair.querySelector(".dna-rung");
+
+        left.style.left = `${45 + wave * 35}%`;
+        right.style.right = `${45 - wave * 35}%`;
+
+        rung.style.opacity = 0.15 + Math.abs(wave) * 0.75;
+
+        rung.style.transform = `scaleX(${Math.abs(wave)})`;
+
+    });
+
+    requestAnimationFrame(animateDNA);
+}
+
+animateDNA();
+
+</script>
+
+</body>
+</html>
