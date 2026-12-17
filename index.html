@@ -594,6 +594,40 @@ footer {
         transform: none;
     }
 }
+
+    .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 12px 16px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.dropdown-content a:hover {
+    background: #f0f4f8;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
 </style>
 </head>
 
@@ -609,13 +643,13 @@ footer {
         <div class="dropdown">
             <a href="#projects" class="dropbtn">Education Models ▾</a>
             <div class="dropdown-content">
-                <a href="#wordotomy">GCSE</a>
-                <a href="#buzz-medicine">A-Level</a>
-                <a href="#other-projects">Medical School</a>
+                <a href="comingsoon.html">GCSE</a>
+                <a href="comingsoon.html">A-Level</a>
+                <a href="comingsoon.html">Medical School</a>
             </div>
         </div>
         <a href="#explore">Explore</a>
-        <a href="mailto:hello@jamed.co.uk" class="nav-contact">Get in touch ↗</a>
+        <a href="mailto:jamed.space@gmail.com" class="nav-contact">Get in touch ↗</a>
     </div>
 </nav>
 </div>
