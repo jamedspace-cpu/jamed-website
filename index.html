@@ -2,284 +2,827 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Countdown to AMk</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jamed — Ideas into Possibility</title>
+<meta name="description" content="Jamed is a space for ideas, creativity, technology and possibility.">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f5f7fb;
-            color: #17243a;
-            min-height: 100vh;
-        }
+:root {
+    --bg: #f5f6f8;
+    --dark: #101522;
+    --blue: #315de8;
+    --muted: #737b8c;
+    --white: #ffffff;
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 8%;
-            background: white;
-            border-bottom: 1px solid #e8edf4;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: #173b70;
-            text-decoration: none;
-            letter-spacing: -1px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        nav a.back {
-            text-decoration: none;
-            color: #52647d;
-            font-size: 14px;
-            font-weight: 600;
-        }
+body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
 
-        nav a.back:hover {
-            color: #2563eb;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        main {
-            min-height: calc(100vh - 90px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 60px 20px;
-        }
+.container {
+    width: min(1160px, 88%);
+    margin: auto;
+}
 
-        .countdown-container {
-            width: 100%;
-            max-width: 850px;
-            text-align: center;
-        }
+/* NAVIGATION */
 
-        .eyebrow {
-            color: #2563eb;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
+nav {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        h1 {
-            font-size: clamp(36px, 7vw, 64px);
-            letter-spacing: -3px;
-            line-height: 1.1;
-            margin-bottom: 18px;
-        }
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
 
-        .subtitle {
-            color: #718096;
-            font-size: 16px;
-            line-height: 1.7;
-            margin-bottom: 55px;
-        }
+.logo span {
+    color: var(--blue);
+}
 
-        .countdown {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-        }
+.nav-links {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+}
 
-        .time-box {
-            background: white;
-            border: 1px solid #e6ebf2;
-            border-radius: 18px;
-            padding: 35px 15px;
-            box-shadow: 0 10px 35px rgba(25, 50, 90, 0.05);
-        }
+.nav-links a {
+    transition: color .2s;
+}
 
-        .number {
-            font-size: clamp(35px, 7vw, 65px);
-            font-weight: 800;
-            letter-spacing: -3px;
-            color: #173b70;
-            font-variant-numeric: tabular-nums;
-        }
+.nav-links a:hover {
+    color: var(--blue);
+}
 
-        .label {
-            margin-top: 10px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            color: #8996a8;
-            text-transform: uppercase;
-        }
+.nav-contact {
+    background: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+}
 
-        .event-date {
-            margin-top: 35px;
-            color: #8996a8;
-            font-size: 13px;
-        }
+/* HERO */
 
-        .finished {
-            display: none;
-            margin-top: 35px;
-            padding: 25px;
-            border-radius: 16px;
-            background: white;
-            color: #173b70;
-            font-size: 20px;
-            font-weight: 700;
-        }
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #9aa6b6;
-            font-size: 12px;
-        }
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 90px 0;
+}
 
-        @media (max-width: 600px) {
-            nav {
-                padding: 20px 6%;
-            }
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--blue);
+    margin-bottom: 30px;
+}
 
-            .countdown {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(60px, 8vw, 108px);
+    line-height: .99;
+    letter-spacing: -7px;
+    font-weight: 600;
+}
 
-            .time-box {
-                padding: 25px 10px;
-            }
+.hero h1 span {
+    color: var(--blue);
+}
 
-            h1 {
-                letter-spacing: -2px;
-            }
+.hero-description {
+    margin-top: 32px;
+    max-width: 460px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
 
-            .subtitle {
-                margin-bottom: 35px;
-            }
-        }
-    </style>
+.hero-actions {
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 16px 25px;
+    background: var(--blue);
+    color: white;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #315de83d;
+}
+
+.text-link {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: var(--blue);
+}
+
+/* HERO GRAPHIC */
+
+.graphic {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 570px;
+    height: 570px;
+    pointer-events: none;
+}
+
+.orbit {
+    position: absolute;
+    inset: 40px;
+    border: 1px solid #dce0e9;
+    border-radius: 50%;
+    animation: rotate 35s linear infinite;
+}
+
+.orbit.two {
+    inset: 100px;
+    animation-direction: reverse;
+    border-style: dashed;
+}
+
+.orbit.three {
+    inset: 160px;
+}
+
+.core {
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #315de8, #7996ff);
+    border-radius: 42px;
+    transform-origin: center;
+    box-shadow: 0 25px 70px #315de850;
+    animation: float 5s ease-in-out infinite;
+}
+
+.core::after {
+    content: "J";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk';
+    font-size: 85px;
+    color: white;
+    font-weight: 600;
+}
+
+.dot {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e6b95c;
+}
+
+.dot.one { top: 70px; left: 120px; }
+.dot.two { right: 80px; top: 180px; background: #315de8; }
+.dot.three { bottom: 65px; left: 180px; background: #b5c4df; }
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%,100% { margin-top: 0; }
+    50% { margin-top: -18px; }
+}
+
+/* TICKER */
+
+.led-display {
+    background: #101114;
+    padding: 25px 40px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+    position: relative;
+}
+
+.led-word {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: #f5b942;
+    text-shadow: 0 0 8px #f5b942, 0 0 20px #f5b942;
+    animation: ledReveal 0.8s ease;
+}
+
+@keyframes ledReveal {
+    0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+/* SECTION INTRO */
+
+.section {
+    padding: 115px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 55px;
+    gap: 30px;
+}
+
+.section-label {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(38px, 5vw, 58px);
+    letter-spacing: -3px;
+    line-height: 1.1;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 300px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* PROJECTS */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project {
+    min-height: 310px;
+    padding: 32px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform .3s;
+}
+
+.project:hover {
+    transform: translateY(-7px);
+}
+
+.project:nth-child(1) { background: #e2e9ff; }
+.project:nth-child(2) { background: #e5e9ed; }
+.project:nth-child(3) { background: #e9e3d7; }
+.project:nth-child(4) { background: #dcebe7; }
+
+.project-number {
+    font-size: 12px;
+    color: #6f7787;
+    letter-spacing: 2px;
+}
+
+.project-symbol {
+    position: absolute;
+    right: 35px;
+    top: 35px;
+    font-size: 85px;
+    font-family: 'Space Grotesk';
+    font-weight: 700;
+    opacity: .13;
+    transition: transform .4s;
+}
+
+.project:hover .project-symbol {
+    transform: rotate(-12deg) scale(1.15);
+}
+
+.project h3 {
+    font-family: 'Space Grotesk';
+    font-size: 35px;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #626b7b;
+    font-size: 14px;
+    max-width: 290px;
+    line-height: 1.7;
+}
+
+.project-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.project-arrow {
+    width: 43px;
+    height: 43px;
+    background: #ffffffa8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transition: background .2s, transform .2s;
+}
+
+.project:hover .project-arrow {
+    background: white;
+    transform: rotate(45deg);
+}
+
+/* STATEMENT */
+
+.statement {
+    background: var(--dark);
+    color: white;
+    padding: 125px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.statement-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.statement h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(43px, 6vw, 76px);
+    letter-spacing: -4px;
+    line-height: 1.1;
+}
+
+.statement h2 span {
+    color: #819dff;
+}
+
+.statement p {
+    margin-top: 35px;
+    color: #aab3c5;
+    max-width: 500px;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.statement-decoration {
+    position: absolute;
+    right: -130px;
+    bottom: -260px;
+    width: 600px;
+    height: 600px;
+    border: 1px solid #ffffff15;
+    border-radius: 50%;
+    box-shadow: 0 0 0 65px #ffffff08, 0 0 0 130px #ffffff05;
+}
+
+/* EXPLORE */
+
+.explore {
+    padding: 120px 0;
+}
+
+.explore-box {
+    background: #e5eaff;
+    border-radius: 25px;
+    padding: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.explore h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(35px, 5vw, 55px);
+    letter-spacing: -3px;
+}
+
+.explore p {
+    color: #687287;
+    margin-top: 15px;
+    line-height: 1.7;
+    max-width: 420px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 55px 0 30px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 50px;
+}
+
+.footer-logo {
+    font-family: 'Space Grotesk';
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -3px;
+}
+
+.footer-logo span {
+    color: #819dff;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+    font-size: 12px;
+    color: #aab3c5;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff18;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: #818b9d;
+    font-size: 11px;
+}
+
+/* REVEAL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .nav-links { gap: 15px; }
+    .nav-links a:not(.nav-contact) { display: none; }
+
+    .hero { min-height: 650px; }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .graphic {
+        opacity: .22;
+        right: -300px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin-top: 20px;
+    }
+
+    .explore-box {
+        padding: 40px 30px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <nav>
-        <a href="index.html" class="logo">Stress</a>
-    </nav>
+<!-- NAVIGATION -->
+<div class="container">
+<nav>
+    <a href="#" class="logo">jamed<span>.</span></a>
 
-    <main>
-        <div class="countdown-container">
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#explore">Explore</a>
+        <a href="mailto:hello@jamed.co.uk" class="nav-contact">Get in touch ↗</a>
+    </div>
+</nav>
+</div>
 
-            <div class="eyebrow">Countdown to AMK</div>
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+    <div class="hero-content">
+        <div class="eyebrow">INDEPENDENTLY CURIOUS. ALWAYS CREATING.</div>
 
-            <h1 id="eventName">Something exciting.</h1>
+        <h1>
+            Ideas deserve<br>
+            somewhere <span>to go.</span>
+        </h1>
 
-            <p class="subtitle">
-                The countdown is on.
-            </p>
+        <p class="hero-description">
+            Exploring ideas, building things and creating possibilities.
+            A space for curiosity, creativity and whatever comes next.
+        </p>
 
-            <div class="countdown" id="countdown">
-
-                <div class="time-box">
-                    <div class="number" id="days">00</div>
-                    <div class="label">Days</div>
-                </div>
-
-                <div class="time-box">
-                    <div class="number" id="hours">00</div>
-                    <div class="label">Hours</div>
-                </div>
-
-                <div class="time-box">
-                    <div class="number" id="minutes">00</div>
-                    <div class="label">Minutes</div>
-                </div>
-
-                <div class="time-box">
-                    <div class="number" id="seconds">00</div>
-                    <div class="label">Seconds</div>
-                </div>
-
-            </div>
-
-            <div class="event-date" id="eventDate"></div>
-
-            <div class="finished" id="finished">
-                The wait is over. It's time!
-            </div>
-
+        <div class="hero-actions">
+            <a href="#projects" class="primary-btn">Discover Jamed ↗</a>
+            <a href="#about" class="text-link">A little about us ↓</a>
         </div>
-    </main>
+    </div>
+</div>
 
-    <footer>
-        © 2026 All rights reserved.
-    </footer>
+<div class="graphic">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="core"></div>
+    <div class="dot one"></div>
+    <div class="dot two"></div>
+    <div class="dot three"></div>
+</div>
+</section>
 
-    <script>
-        // ======================================
-        // WEBSITE OWNER SETTINGS
-        // Change these two values to set the countdown
-        // ======================================
+<!-- TICKER -->
+<div class="led-display">
+    <div class="led-word" id="ledWord">THINK</div>
+</div>
+<!-- PROJECTS -->
+<section class="section container" id="projects">
 
-        const eventName = "Something exciting";
+    <div class="section-heading reveal">
+        <div>
+            <div class="section-label">01 / WHAT WE DO</div>
+            <h2>Ideas in motion.</h2>
+        </div>
+        <p>
+            Different interests. Different disciplines.
+            One place to bring ideas to life.
+        </p>
+    </div>
 
-        // UK local time: YYYY-MM-DDTHH:MM:SS
-        const targetDate = new Date("2027-01-13T14:00:00");
-        if (new Date() >= targetDate) {
-             window.location.href = "launch.html";
+    <div class="projects">
+
+        <a href="#" class="project reveal">
+            <div class="project-number">01 — EDUCATION</div>
+            <div class="project-symbol">Aa</div>
+            <div>
+                <h3>Education</h3>
+                <p>Making learning more engaging, accessible and interesting.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">LEARN DIFFERENTLY</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
+
+        <a href="#" class="project reveal">
+            <div class="project-number">02 — TECHNOLOGY</div>
+            <div class="project-symbol">01</div>
+            <div>
+                <h3>Technology</h3>
+                <p>Building digital tools and experiences that solve problems.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">BUILD WHAT'S NEXT</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
+
+        <a href="#" class="project reveal">
+            <div class="project-number">03 — EXPERIMENTS</div>
+            <div class="project-symbol">✳</div>
+            <div>
+                <h3>Experiments</h3>
+                <p>Exploring possibilities, testing ideas and trying something new.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">STAY CURIOUS</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
+
+        <a href="#" class="project reveal">
+            <div class="project-number">04 — WHAT'S NEXT</div>
+            <div class="project-symbol">?</div>
+            <div>
+                <h3>Coming next.</h3>
+                <p>Not every idea has a destination. That's part of the fun.</p>
+            </div>
+            <div class="project-bottom">
+                <span class="project-number">WATCH THIS SPACE</span>
+                <span class="project-arrow">↗</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="statement" id="about">
+    <div class="container">
+        <div class="statement-content reveal">
+            <div class="section-label">02 / THE THINKING</div>
+
+            <h2>
+                We don't think everything
+                needs to have been
+                <span>done before.</span>
+            </h2>
+
+            <p>
+                Sometimes the best ideas start with a simple question:
+                what if?
+
+                Jamed is a place to explore those questions.
+                To think differently, experiment, create and turn
+                interesting ideas into something real.
+            </p>
+        </div>
+    </div>
+    <div class="statement-decoration"></div>
+</section>
+
+<!-- EXPLORE -->
+<section class="explore container" id="explore">
+    <div class="explore-box reveal">
+        <div>
+            <div class="section-label">03 / THE NEXT CHAPTER</div>
+            <h2>Something is<br>always in the making.</h2>
+            <p>
+                There's always another idea to explore,
+                another problem to solve and something
+                new around the corner.
+            </p>
+        </div>
+
+        <a href="mailto:hello@jamed.co.uk" class="primary-btn">
+            Say hello ↗
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+
+    <div class="footer-top">
+        <a href="#" class="footer-logo">jamed<span>.</span></a>
+
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#explore">Explore</a>
+            <a href="mailto:hello@jamed.co.uk">Contact</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 Jamed. All rights reserved.</span>
+        <span>Curiosity drives us. Creativity moves us.</span>
+    </div>
+
+</div>
+</footer>
+
+<script>
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
         }
+    });
+}, {
+    threshold: 0.12
+});
 
-        // ======================================
-        // COUNTDOWN FUNCTION
-        // No need to edit anything below this line
-        // ======================================
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
 
-        document.getElementById("eventName").textContent = eventName;
+const words = ["THINK", "CREATE", "EXPLORE"];
+let wordIndex = 0;
 
-        document.getElementById("eventDate").textContent =
-            "Counting down to " + targetDate.toLocaleString("en-GB", {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-                timeZone: "Europe/London"
-            });
+const ledWord = document.getElementById("ledWord");
 
-        function updateCountdown() {
-            const now = new Date();
-            const difference = targetDate.getTime() - now.getTime();
+setInterval(() => {
+    wordIndex = (wordIndex + 1) % words.length;
 
-            if (difference <= 0) {
-                document.getElementById("countdown").style.display = "none";
-                document.getElementById("eventDate").style.display = "none";
-                document.getElementById("finished").style.display = "block";
-                return;
-            }
+    ledWord.style.animation = "none";
+    void ledWord.offsetWidth;
 
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((difference / (1000 * 60)) % 60);
-            const seconds = Math.floor((difference / 1000) % 60);
+    ledWord.textContent = words[wordIndex];
+    ledWord.style.animation = "ledReveal 0.8s ease";
+}, 3000);
+</script>
 
-            document.getElementById("days").textContent = String(days).padStart(2, "0");
-            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-        }
 
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-    </script>
 
 </body>
 </html>
