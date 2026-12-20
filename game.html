@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON DODGE | JAMED</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08040d;color:white;
+ font-family:Arial,sans-serif;
+ display:grid;place-items:center;
+ height:100vh;overflow:hidden
+}
+.game{width:min(95vw,600px);text-align:center}
+header{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:#aaa}
+h1{font-size:27px;letter-spacing:8px;color:#ff365d;text-shadow:0 0 20px #ff1744}
+.stats{display:flex;gap:15px;color:#ff7890;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+canvas{width:100%;aspect-ratio:4/5;background:#100814;border:1px solid #67213c;border-radius:8px;display:block;touch-action:none}
+footer{font-size:10px;color:#8d6475;letter-spacing:2px;margin-top:12px}
+#overlay{
+ position:fixed;inset:0;background:#08040ded;
+ display:grid;place-items:center;padding:15px
+}
+.panel{
+ width:min(90%,400px);background:#180d1b;
+ border:1px solid #8e2347;padding:30px;
+ text-align:center;border-radius:8px
+}
+.panel h2{color:#ff365d;letter-spacing:5px}
+.panel p{font-size:13px;color:#c4a7b3;line-height:1.8}
+.modes{display:grid;gap:12px;margin-top:22px}
+.mode{
+ padding:17px;border:1px solid #593047;
+ background:#241322;color:white;
+ text-align:left;cursor:pointer;border-radius:5px;
+ transition:.2s
+}
+.mode:hover{border-color:#ff365d;background:#35152a}
+.mode strong{display:block;font-size:14px;letter-spacing:2px;margin-bottom:7px}
+.mode span{font-size:11px;color:#c09eae;line-height:1.5}
+.extreme{border-color:#ff1744}
+.extreme strong{color:#ff365d}
+#restart{display:none;background:#ff365d;color:white;border:0;padding:14px 35px;font-weight:bold;letter-spacing:3px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="game">
+<header>
+<span>JAMED / ARCADE</span>
+<span id="modeLabel">SELECT MODE</span>
+</header>
+<h1>NEON DODGE</h1>
+<div class="stats">
+<span>SCORE <b id="score">0</b></span>
+<span>COMBO <b id="combo">0</b></span>
+<span>BEST <b id="best">0</b></span>
+<span>LEVEL <b id="level">1</b></span>
+</div>
+<canvas id="game" width="480" height="600"></canvas>
+<footer>← → / A D TO MOVE · TOUCH TO STEER · SURVIVE</footer>
+</div>
+
+<div id="overlay">
+<div class="panel">
+<h2 id="heading">NEON DODGE</h2>
+<p id="description">
+Choose your difficulty.<br>
+How long can you survive?
+</p>
+
+<div class="modes" id="modes">
+<button class="mode" onclick="startGame('normal')">
+<strong>NORMAL</strong>
+<span>Steady progression. Increasing speed and obstacles. A challenge for everyone.</span>
+</button>
+
+<button class="mode extreme" onclick="startGame('extreme')">
+<strong>EXTREME EXTREME 🔥</strong>
+<span>Relentless obstacle waves. Very high speeds. Almost no room for mistakes.</span>
+</button>
+</div>
+
+<button id="restart" onclick="showMenu()">CHANGE MODE</button>
+</div>
+</div>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+
+let player={x:240,y:525};
+let objects=[],particles=[],keys={};
+let score=0,combo=0,best=0,level=1,frame=0;
+let running=false,pointer=null,shake=0;
+let difficulty=1,spawnTimer=0;
+let mode="normal";
+
+const settings={
+ normal:{
+  startSpeed:3,
+  speedIncrease:0.35,
+  spawn:42,
+  minSpawn:22,
+  extraChance:0.2,
+  maxWaves:2,
+  movement:6
+ },
+ extreme:{
+  startSpeed:7,
+  speedIncrease:0.9,
+  spawn:17,
+  minSpawn:6,
+  extraChance:0.85,
+  maxWaves:5,
+  movement:8
+ }
+};
+
+onkeydown=e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(["arrowleft","arrowright"," "].includes(e.key.toLowerCase()))e.preventDefault();
+};
+onkeyup=e=>keys[e.key.toLowerCase()]=false;
+
+function pointerX(e){
+ const r=canvas.getBoundingClientRect();
+ return (e.clientX-r.left)/r.width*480;
+}
+canvas.onpointerdown=e=>pointer=pointerX(e);
+canvas.onpointermove=e=>{if(pointer!==null)pointer=pointerX(e)};
+window.onpointerup=()=>pointer=null;
+
+function showMenu(){
+ running=false;
+ $("overlay").style.display="grid";
+ $("heading").textContent="NEON DODGE";
+ $("description").innerHTML="Choose your difficulty.<br>How long can you survive?";
+ $("modes").style.display="grid";
+ $("restart").style.display="none";
+}
+
+function startGame(selected){
+ mode=selected;
+ let s=settings[mode];
+
+ score=0;combo=0;level=1;frame=0;
+ difficulty=1;spawnTimer=0;
+ objects=[];particles=[];
+ player.x=240;shake=0;
+ running=true;
+
+ $("score").textContent=0;
+ $("combo").textContent=0;
+ $("level").textContent=1;
+ $("modeLabel").textContent=mode==="normal"?"NORMAL MODE":"EXTREME EXTREME";
+ $("overlay").style.display="none";
+}
+
+function burst(x,y,color,n=12){
+ for(let i=0;i<n;i++){
+  let a=Math.random()*Math.PI*2;
+  let v=Math.random()*6+1;
+  particles.push({
+   x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+   life:30,color
+  });
+ }
+}
+
+function spawn(){
+ let s=settings[mode];
+ let count=1;
+ if(Math.random()<s.extraChance+difficulty*.04)count++;
+ if(difficulty>2&&Math.random()<s.extraChance)count++;
+ if(mode==="extreme"&&difficulty>1.5&&Math.random()<.5)count++;
+
+ let gap=mode==="extreme"?Math.max(38,90-difficulty*9):Math.max(55,110-difficulty*5);
+ let center=30+Math.random()*420;
+
+ for(let i=0;i<count;i++){
+  let x=count===1?center:center+(i-(count-1)/2)*gap;
+  x=Math.max(15,Math.min(465,x));
+
+  objects.push({
+   x,y:-30-i*35,
+   r:12+Math.random()*5,
+   type:"enemy",
+   vx:(Math.random()-.5)*(mode==="extreme"?2.5:1),
+   speed:Math.random()*2
+  });
+ }
+
+ if(mode==="extreme"&&difficulty>2&&Math.random()<.65){
+  objects.push({
+   x:Math.random()*480,y:-50,
+   r:15,type:"enemy",
+   vx:(Math.random()-.5)*5,speed:3
+  });
+ }
+}
+
+function gameOver(){
+ running=false;
+ best=Math.max(best,score);
+ $("best").textContent=best;
+ $("heading").textContent="GAME OVER";
+ $("description").innerHTML=
+ "FINAL SCORE: <b>"+score+"</b><br><br>"+
+ "LEVEL REACHED: "+level+"<br>"+
+ "BEST SCORE: "+best+"<br><br>"+
+ "Difficulty: "+(mode==="normal"?"NORMAL":"EXTREME EXTREME");
+ $("modes").style.display="none";
+ $("restart").style.display="inline-block";
+ $("overlay").style.display="grid";
+}
+
+function update(){
+ if(!running)return;
+ frame++;
+
+ let s=settings[mode];
+ difficulty=1+frame/(mode==="normal"?1000:450);
+ level=Math.floor(difficulty);
+ $("level").textContent=level;
+
+ let speed=s.startSpeed+Math.min(9,difficulty*s.speedIncrease);
+ let movement=s.movement+Math.min(3,difficulty*.15);
+
+ if(keys.a||keys.arrowleft)player.x-=movement;
+ if(keys.d||keys.arrowright)player.x+=movement;
+ if(pointer!==null)player.x+=(pointer-player.x)*.35;
+
+ player.x=Math.max(14,Math.min(466,player.x));
+
+ spawnTimer--;
+ if(spawnTimer<=0){
+  spawn();
+  spawnTimer=Math.max(s.minSpawn,s.spawn-difficulty*(mode==="extreme"?2.5:1.5))+Math.random()*7;
+ }
+
+ objects.forEach(o=>{
+  o.y+=speed+o.speed;
+  o.x+=o.vx;
+  if(o.x<10||o.x>470)o.vx*=-1;
+
+  let distance=Math.hypot(o.x-player.x,o.y-player.y);
+
+  if(distance<o.r+11){
+   if(o.type==="orb"){
+    score+=10+combo*2;
+    combo++;
+    $("score").textContent=score;
+    $("combo").textContent=combo;
+    burst(o.x,o.y,"#54eaff",20);
+    o.dead=true;
+   }else{
+    shake=20;
+    burst(player.x,player.y,"#ff365d",35);
+    gameOver();
+   }
+  }
+  if(o.y>640)o.dead=true;
+ });
+
+ let orbFrequency=mode==="extreme"?55:85;
+ if(frame%Math.max(25,orbFrequency-difficulty*4)===0){
+  objects.push({
+   x:30+Math.random()*420,y:-20,
+   r:9,type:"orb",vx:0,speed:0
+  });
+ }
+
+ if(frame%160===0&&combo>0){
+  combo=0;
+  $("combo").textContent=0;
+ }
+
+ objects=objects.filter(o=>!o.dead);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;
+  p.vx*=.98;p.vy*=.98;p.life--;
+ });
+ particles=particles.filter(p=>p.life>0);
+
+ if(frame%12===0){
+  score++;
+  $("score").textContent=score;
+ }
+
+ if(shake>0)shake*=.85;
+}
+
+function draw(){
+ ctx.save();
+ if(shake>1)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+ ctx.clearRect(-30,-30,540,660);
+
+ ctx.fillStyle="#100814";
+ ctx.fillRect(-30,-30,540,660);
+
+ ctx.strokeStyle="#251127";
+ ctx.lineWidth=1;
+ let offset=frame*3%40;
+
+ for(let x=0;x<480;x+=40){
+  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,600);ctx.stroke();
+ }
+ for(let y=-40+offset;y<640;y+=40){
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(480,y);ctx.stroke();
+ }
+
+ objects.forEach(o=>{
+  ctx.save();
+  ctx.translate(o.x,o.y);
+  if(o.type==="orb"){
+   ctx.shadowBlur=25;ctx.shadowColor="#54eaff";
+   ctx.fillStyle="#54eaff";
+   ctx.beginPath();ctx.arc(0,0,o.r,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle="white";
+   ctx.beginPath();ctx.arc(0,0,3,0,Math.PI*2);ctx.fill();
+  }else{
+   ctx.rotate(frame*.05);
+   ctx.shadowBlur=20;ctx.shadowColor="#ff1744";
+   ctx.fillStyle="#ff315c";
+   ctx.fillRect(-o.r,-o.r,o.r*2,o.r*2);
+   ctx.strokeStyle="#ffb2c0";
+   ctx.strokeRect(-o.r,-o.r,o.r*2,o.r*2);
+  }
+  ctx.restore();
+ });
+
+ ctx.save();
+ ctx.translate(player.x,player.y);
+ ctx.shadowBlur=25;ctx.shadowColor="#52eaff";
+ ctx.fillStyle="#8cddff";
+ ctx.beginPath();
+ ctx.moveTo(0,-19);ctx.lineTo(14,14);
+ ctx.lineTo(0,8);ctx.lineTo(-14,14);
+ ctx.closePath();ctx.fill();
+ ctx.restore();
+
+ particles.forEach(p=>{
+  ctx.globalAlpha=p.life/30;
+  ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ ctx.restore();
+}
+
+function loop(){
+ update();
+ draw();
+ requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
