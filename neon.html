@@ -7,358 +7,952 @@
 <title>NEON DODGE | JAMED</title>
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#08040d;color:white;
+ margin:0;
+ background:#08040d;
+ color:white;
  font-family:Arial,sans-serif;
- display:grid;place-items:center;
- height:100vh;overflow:hidden
+ display:grid;
+ place-items:center;
+ min-height:100vh;
+ overflow:hidden;
 }
-.game{width:min(95vw,600px);text-align:center}
-header{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:#aaa}
-h1{font-size:27px;letter-spacing:8px;color:#ff365d;text-shadow:0 0 20px #ff1744}
-.stats{display:flex;gap:15px;color:#ff7890;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
-canvas{width:100%;aspect-ratio:4/5;background:#100814;border:1px solid #67213c;border-radius:8px;display:block;touch-action:none}
-footer{font-size:10px;color:#8d6475;letter-spacing:2px;margin-top:12px}
+
+.game{
+ width:min(95vw,600px);
+ text-align:center;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ letter-spacing:2px;
+ color:#aaa;
+}
+
+h1{
+ font-size:27px;
+ letter-spacing:8px;
+ color:#ff365d;
+ text-shadow:0 0 20px #ff1744;
+}
+
+.stats{
+ display:flex;
+ gap:15px;
+ color:#ff7890;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin-bottom:10px;
+ font-size:12px;
+}
+
+canvas{
+ width:100%;
+ aspect-ratio:4/5;
+ background:#100814;
+ border:1px solid #67213c;
+ border-radius:8px;
+ display:block;
+ touch-action:none;
+}
+
+footer{
+ font-size:10px;
+ color:#8d6475;
+ letter-spacing:2px;
+ margin-top:12px;
+}
+
 #overlay{
- position:fixed;inset:0;background:#08040ded;
- display:grid;place-items:center;padding:15px
+ position:fixed;
+ inset:0;
+ background:#08040df0;
+ display:grid;
+ place-items:center;
+ padding:15px;
+ z-index:10;
 }
+
 .panel{
- width:min(90%,400px);background:#180d1b;
- border:1px solid #8e2347;padding:30px;
- text-align:center;border-radius:8px
+ width:min(90%,410px);
+ max-height:90vh;
+ overflow-y:auto;
+ background:#180d1b;
+ border:1px solid #8e2347;
+ padding:28px;
+ text-align:center;
+ border-radius:8px;
+ box-shadow:0 0 45px #ff17441a;
 }
-.panel h2{color:#ff365d;letter-spacing:5px}
-.panel p{font-size:13px;color:#c4a7b3;line-height:1.8}
-.modes{display:grid;gap:12px;margin-top:22px}
+
+.panel h2{
+ color:#ff365d;
+ letter-spacing:4px;
+}
+
+.panel p{
+ font-size:13px;
+ color:#c4a7b3;
+ line-height:1.8;
+}
+
+.modes{
+ display:grid;
+ gap:12px;
+ margin-top:22px;
+}
+
 .mode{
- padding:17px;border:1px solid #593047;
- background:#241322;color:white;
- text-align:left;cursor:pointer;border-radius:5px;
- transition:.2s
+ padding:18px;
+ border:1px solid #593047;
+ background:#241322;
+ color:white;
+ text-align:left;
+ cursor:pointer;
+ border-radius:5px;
+ transition:.2s;
 }
-.mode:hover{border-color:#ff365d;background:#35152a}
-.mode strong{display:block;font-size:14px;letter-spacing:2px;margin-bottom:7px}
-.mode span{font-size:11px;color:#c09eae;line-height:1.5}
-.extreme{border-color:#ff1744}
-.extreme strong{color:#ff365d}
-#restart{display:none;background:#ff365d;color:white;border:0;padding:14px 35px;font-weight:bold;letter-spacing:3px;cursor:pointer}
+
+.mode:hover{
+ border-color:#ff365d;
+ background:#35152a;
+ transform:translateY(-2px);
+}
+
+.mode strong{
+ display:block;
+ font-size:14px;
+ letter-spacing:2px;
+ margin-bottom:7px;
+}
+
+.mode span{
+ font-size:11px;
+ color:#c09eae;
+ line-height:1.6;
+}
+
+.endless{border-color:#54eaff}
+.endless strong{color:#54eaff}
+
+#action{
+ background:#ff365d;
+ color:white;
+ border:0;
+ padding:15px 30px;
+ font-weight:bold;
+ letter-spacing:3px;
+ cursor:pointer;
+ margin-top:15px;
+ border-radius:3px;
+}
+
+#action:hover{background:#ff5878}
+
+#powerStatus{
+ font-size:11px;
+ color:#54eaff;
+ margin-top:5px;
+ min-height:14px;
+ letter-spacing:2px;
+}
+
 </style>
 </head>
 <body>
 
 <div class="game">
+
 <header>
 <span>JAMED / ARCADE</span>
 <span id="modeLabel">SELECT MODE</span>
 </header>
+
 <h1>NEON DODGE</h1>
+
 <div class="stats">
 <span>SCORE <b id="score">0</b></span>
 <span>COMBO <b id="combo">0</b></span>
 <span>BEST <b id="best">0</b></span>
 <span>LEVEL <b id="level">1</b></span>
 </div>
+
 <canvas id="game" width="480" height="600"></canvas>
-<footer>← → / A D TO MOVE · TOUCH TO STEER · SURVIVE</footer>
+
+<div id="powerStatus"></div>
+
+<footer>
+← → / A D TO MOVE · TOUCH TO STEER · SURVIVE
+</footer>
+
 </div>
 
 <div id="overlay">
 <div class="panel">
+
 <h2 id="heading">NEON DODGE</h2>
+
 <p id="description">
-Choose your difficulty.<br>
+Two ways to play. One objective.<br>
 How long can you survive?
 </p>
 
 <div class="modes" id="modes">
-<button class="mode" onclick="startGame('normal')">
-<strong>NORMAL</strong>
-<span>Steady progression. Increasing speed and obstacles. A challenge for everyone.</span>
+
+<button class="mode" onclick="startGame('levels')">
+<strong>01 / LEVELS</strong>
+<span>
+Progress through increasingly difficult levels.
+Discover new obstacles, abilities and mechanics
+as you advance.
+</span>
 </button>
 
-<button class="mode extreme" onclick="startGame('extreme')">
-<strong>EXTREME EXTREME 🔥</strong>
-<span>Relentless obstacle waves. Very high speeds. Almost no room for mistakes.</span>
+<button class="mode endless" onclick="startGame('endless')">
+<strong>02 / ENDLESS ∞</strong>
+<span>
+No finish line. No mercy.
+Survive progressively harder waves and
+chase your highest score.
+</span>
 </button>
+
 </div>
 
-<button id="restart" onclick="showMenu()">CHANGE MODE</button>
+<button id="action" style="display:none" onclick="handleAction()">
+CONTINUE
+</button>
+
 </div>
 </div>
 
 <script>
+
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
 
-let player={x:240,y:525};
-let objects=[],particles=[],keys={};
-let score=0,combo=0,best=0,level=1,frame=0;
-let running=false,pointer=null,shake=0;
-let difficulty=1,spawnTimer=0;
-let mode="normal";
+const W=480,H=600;
 
-const settings={
- normal:{
-  startSpeed:3,
-  speedIncrease:0.35,
-  spawn:42,
-  minSpawn:22,
-  extraChance:0.2,
-  maxWaves:2,
-  movement:6
+let player={x:240,y:525};
+
+let objects=[];
+let particles=[];
+let keys={};
+
+let score=0;
+let combo=0;
+let best=Number(localStorage.getItem("neonBest")||0);
+let level=1;
+
+let running=false;
+let pointer=null;
+let shake=0;
+
+let mode="levels";
+let elapsed=0;
+let levelTime=0;
+let spawnTimer=0;
+
+let lastTime=0;
+let slowTimer=0;
+let shield=false;
+
+let difficulty=1;
+let unlocked=[];
+
+$("best").textContent=best;
+
+const features={
+ 2:{
+  title:"MOVING OBSTACLES",
+  description:
+  "New threat detected. Red blocks can now move horizontally across the arena. Watch their trajectories and avoid being trapped."
  },
- extreme:{
-  startSpeed:7,
-  speedIncrease:0.9,
-  spawn:17,
-  minSpawn:6,
-  extraChance:0.85,
-  maxWaves:5,
-  movement:8
+ 3:{
+  title:"SHIELD POWER-UP",
+  description:
+  "Cyan energy cells have appeared. Collect one to activate a protective shield. Your shield absorbs one collision before disappearing."
+ },
+ 4:{
+  title:"MULTIPLE WAVES",
+  description:
+  "Obstacle formations are becoming more complex. Multiple blocks can now arrive in coordinated waves. Look for gaps before moving."
+ },
+ 5:{
+  title:"SLOW-MOTION POWER",
+  description:
+  "Yellow energy cells have appeared. Collect one to temporarily slow down the obstacles, giving you extra time to react."
+ },
+ 6:{
+  title:"ADVANCED SURVIVAL",
+  description:
+  "Obstacle frequency has increased. More complex combinations and faster moving blocks are now active. Stay alert."
  }
 };
 
-onkeydown=e=>{
- keys[e.key.toLowerCase()]=true;
- if(["arrowleft","arrowright"," "].includes(e.key.toLowerCase()))e.preventDefault();
-};
-onkeyup=e=>keys[e.key.toLowerCase()]=false;
-
-function pointerX(e){
- const r=canvas.getBoundingClientRect();
- return (e.clientX-r.left)/r.width*480;
-}
-canvas.onpointerdown=e=>pointer=pointerX(e);
-canvas.onpointermove=e=>{if(pointer!==null)pointer=pointerX(e)};
-window.onpointerup=()=>pointer=null;
-
 function showMenu(){
  running=false;
+
  $("overlay").style.display="grid";
  $("heading").textContent="NEON DODGE";
- $("description").innerHTML="Choose your difficulty.<br>How long can you survive?";
+ $("description").innerHTML=
+ "Two ways to play.<br>How long can you survive?";
+
  $("modes").style.display="grid";
- $("restart").style.display="none";
+ $("action").style.display="none";
+}
+
+function showBriefing(title,description,button="CONTINUE"){
+ running=false;
+
+ $("heading").textContent=title;
+ $("description").textContent=description;
+ $("modes").style.display="none";
+
+ $("action").textContent=button;
+ $("action").style.display="inline-block";
+
+ $("overlay").style.display="grid";
+}
+
+function handleAction(){
+ if($("heading").textContent==="GAME OVER"){
+  startGame(mode);
+  return;
+ }
+
+ if($("heading").textContent==="LEVEL COMPLETE"){
+  level++;
+  levelTime=0;
+  difficulty=1+(level-1)*0.2;
+
+  showLevelStart();
+  return;
+ }
+
+ $("overlay").style.display="none";
+ running=true;
+ lastTime=performance.now();
+}
+
+function showLevelStart(){
+
+ if(features[level]){
+  showBriefing(
+   "LEVEL "+level+" UNLOCKED",
+   features[level].description
+  );
+ }else{
+  showBriefing(
+   "LEVEL "+level,
+   "The challenge continues. Survive the next wave."
+  );
+ }
 }
 
 function startGame(selected){
- mode=selected;
- let s=settings[mode];
 
- score=0;combo=0;level=1;frame=0;
- difficulty=1;spawnTimer=0;
- objects=[];particles=[];
- player.x=240;shake=0;
- running=true;
+ mode=selected;
+
+ score=0;
+ combo=0;
+ level=1;
+ elapsed=0;
+ levelTime=0;
+ difficulty=1;
+ spawnTimer=0;
+ slowTimer=0;
+ shield=false;
+ unlocked=[];
+
+ objects=[];
+ particles=[];
+
+ player.x=240;
+ shake=0;
 
  $("score").textContent=0;
  $("combo").textContent=0;
  $("level").textContent=1;
- $("modeLabel").textContent=mode==="normal"?"NORMAL MODE":"EXTREME EXTREME";
+ $("powerStatus").textContent="";
+
+ $("modeLabel").textContent=
+ mode==="levels"?"LEVELS MODE":"ENDLESS MODE";
+
  $("overlay").style.display="none";
+
+ running=true;
+ lastTime=performance.now();
 }
 
 function burst(x,y,color,n=12){
+
  for(let i=0;i<n;i++){
+
   let a=Math.random()*Math.PI*2;
   let v=Math.random()*6+1;
+
   particles.push({
-   x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
-   life:30,color
+   x,y,
+   vx:Math.cos(a)*v,
+   vy:Math.sin(a)*v,
+   life:30,
+   color
   });
+
  }
 }
 
 function spawn(){
- let s=settings[mode];
- let count=1;
- if(Math.random()<s.extraChance+difficulty*.04)count++;
- if(difficulty>2&&Math.random()<s.extraChance)count++;
- if(mode==="extreme"&&difficulty>1.5&&Math.random()<.5)count++;
 
- let gap=mode==="extreme"?Math.max(38,90-difficulty*9):Math.max(55,110-difficulty*5);
- let center=30+Math.random()*420;
+ let count=1;
+
+ if(difficulty>1.5 && Math.random()<.35)count++;
+ if(difficulty>2.5 && Math.random()<.45)count++;
+
+ if(level>=4 || mode==="endless" && elapsed>65){
+  if(Math.random()<.4)count++;
+ }
+
+ let gap=Math.max(48,110-difficulty*5);
+ let center=35+Math.random()*410;
 
  for(let i=0;i<count;i++){
-  let x=count===1?center:center+(i-(count-1)/2)*gap;
+
+  let x=count===1?center:
+  center+(i-(count-1)/2)*gap;
+
   x=Math.max(15,Math.min(465,x));
 
+  let moving=level>=2 || mode==="endless"&&elapsed>20;
+
   objects.push({
-   x,y:-30-i*35,
+   x,
+   y:-30-i*38,
    r:12+Math.random()*5,
    type:"enemy",
-   vx:(Math.random()-.5)*(mode==="extreme"?2.5:1),
-   speed:Math.random()*2
+   vx:moving?(Math.random()-.5)*(difficulty>3?3:1.8):0,
+   speed:Math.random()*1.5,
+   dead:false
   });
  }
 
- if(mode==="extreme"&&difficulty>2&&Math.random()<.65){
+ // Additional fast obstacles in later waves
+
+ if((level>=4 || mode==="endless"&&elapsed>60)
+ &&Math.random()<.45){
+
   objects.push({
-   x:Math.random()*480,y:-50,
-   r:15,type:"enemy",
-   vx:(Math.random()-.5)*5,speed:3
+   x:Math.random()*480,
+   y:-50,
+   r:14,
+   type:"enemy",
+   vx:(Math.random()-.5)*4,
+   speed:3,
+   dead:false
   });
+
  }
+
+}
+
+function spawnPowerup(){
+
+ let type;
+
+ if(level>=5 && Math.random()<.4){
+  type="slow";
+ }else{
+  type="shield";
+ }
+
+ objects.push({
+  x:35+Math.random()*410,
+  y:-20,
+  r:11,
+  type,
+  vx:0,
+  speed:0,
+  dead:false
+ });
+
 }
 
 function gameOver(){
+
  running=false;
+
  best=Math.max(best,score);
+ localStorage.setItem("neonBest",best);
+
  $("best").textContent=best;
- $("heading").textContent="GAME OVER";
- $("description").innerHTML=
- "FINAL SCORE: <b>"+score+"</b><br><br>"+
- "LEVEL REACHED: "+level+"<br>"+
- "BEST SCORE: "+best+"<br><br>"+
- "Difficulty: "+(mode==="normal"?"NORMAL":"EXTREME EXTREME");
- $("modes").style.display="none";
- $("restart").style.display="inline-block";
- $("overlay").style.display="grid";
+
+ showBriefing(
+  "GAME OVER",
+  "FINAL SCORE: "+score+
+  "\nLEVEL REACHED: "+level+
+  "\nBEST SCORE: "+best+
+  "\n\n"+(mode==="levels"?"LEVELS MODE":"ENDLESS MODE"),
+  "PLAY AGAIN"
+ );
+
 }
 
-function update(){
- if(!running)return;
- frame++;
+function unlockFeature(n){
 
- let s=settings[mode];
- difficulty=1+frame/(mode==="normal"?1000:450);
- level=Math.floor(difficulty);
+ if(unlocked.includes(n))return;
+
+ unlocked.push(n);
+
+ if(features[n]){
+  showBriefing(
+   "NEW FEATURE",
+   features[n].title+"\n\n"+features[n].description
+  );
+ }
+
+}
+
+function update(dt){
+
+ if(!running)return;
+
+ // dt is measured in 60 FPS frame units.
+ // This makes gameplay independent of display refresh rate.
+
+ let t=dt;
+
+ elapsed+=dt/60;
+ levelTime+=dt/60;
+
+ if(slowTimer>0){
+  slowTimer-=dt/60;
+  t*=0.48;
+ }
+
+ // Difficulty progression
+
+ if(mode==="endless"){
+
+  difficulty=1+elapsed/35;
+
+  let newLevel=Math.floor(elapsed/20)+1;
+
+  if(newLevel>level){
+   level=newLevel;
+   $("level").textContent=level;
+
+   if(features[level]){
+    unlockFeature(level);
+    return;
+   }
+  }
+
+ }else{
+
+  difficulty=1+(level-1)*.25;
+
+ }
+
  $("level").textContent=level;
 
- let speed=s.startSpeed+Math.min(9,difficulty*s.speedIncrease);
- let movement=s.movement+Math.min(3,difficulty*.15);
+ let speed=3+Math.min(9,difficulty*.7);
+ let movement=6;
 
- if(keys.a||keys.arrowleft)player.x-=movement;
- if(keys.d||keys.arrowright)player.x+=movement;
- if(pointer!==null)player.x+=(pointer-player.x)*.35;
+ // Player movement
+
+ if(keys.a||keys.arrowleft)player.x-=movement*t;
+ if(keys.d||keys.arrowright)player.x+=movement*t;
+
+ if(pointer!==null){
+  player.x+=(pointer-player.x)*Math.min(1,.35*t);
+ }
 
  player.x=Math.max(14,Math.min(466,player.x));
 
- spawnTimer--;
+ // Level completion
+
+ if(mode==="levels" && levelTime>=22){
+
+  running=false;
+
+  showBriefing(
+   "LEVEL COMPLETE",
+   "You survived Level "+level+
+   ".\n\nYour score: "+score+
+   "\n\nPrepare for the next challenge.",
+   "NEXT LEVEL"
+  );
+
+  return;
+ }
+
+ // Obstacle spawning
+
+ spawnTimer-=dt;
+
+ let spawnRate=Math.max(
+  12,
+  42-difficulty*3
+ );
+
  if(spawnTimer<=0){
   spawn();
-  spawnTimer=Math.max(s.minSpawn,s.spawn-difficulty*(mode==="extreme"?2.5:1.5))+Math.random()*7;
+  spawnTimer=spawnRate+Math.random()*8;
  }
+
+ // Power-up spawning
+
+ if(level>=3 || mode==="endless"&&elapsed>40){
+
+  if(Math.random()<.0009*dt){
+   spawnPowerup();
+  }
+
+ }
+
+ // Objects
 
  objects.forEach(o=>{
-  o.y+=speed+o.speed;
-  o.x+=o.vx;
-  if(o.x<10||o.x>470)o.vx*=-1;
 
-  let distance=Math.hypot(o.x-player.x,o.y-player.y);
+  if(o.dead)return;
 
-  if(distance<o.r+11){
+  o.y+=(speed+o.speed)*t;
+  o.x+=o.vx*t;
+
+  if(o.x<10||o.x>470){
+   o.vx*=-1;
+  }
+
+  let distance=Math.hypot(
+   o.x-player.x,
+   o.y-player.y
+  );
+
+  if(distance<o.r+12){
+
    if(o.type==="orb"){
+
     score+=10+combo*2;
     combo++;
-    $("score").textContent=score;
-    $("combo").textContent=combo;
+
     burst(o.x,o.y,"#54eaff",20);
     o.dead=true;
-   }else{
-    shake=20;
-    burst(player.x,player.y,"#ff365d",35);
-    gameOver();
+
+   }else if(o.type==="shield"){
+
+    shield=true;
+    burst(o.x,o.y,"#54eaff",25);
+    o.dead=true;
+
+   }else if(o.type==="slow"){
+
+    slowTimer=5;
+    burst(o.x,o.y,"#ffe65c",25);
+    o.dead=true;
+
+   }else if(o.type==="enemy"){
+
+    if(shield){
+
+     shield=false;
+     o.dead=true;
+     burst(o.x,o.y,"#54eaff",30);
+
+    }else{
+
+     shake=20;
+     burst(player.x,player.y,"#ff365d",35);
+     gameOver();
+
+    }
+
    }
+
   }
+
   if(o.y>640)o.dead=true;
+
  });
 
- let orbFrequency=mode==="extreme"?55:85;
- if(frame%Math.max(25,orbFrequency-difficulty*4)===0){
-  objects.push({
-   x:30+Math.random()*420,y:-20,
-   r:9,type:"orb",vx:0,speed:0
-  });
- }
+ // Regular score collectible
 
- if(frame%160===0&&combo>0){
-  combo=0;
-  $("combo").textContent=0;
+ if(frameCounter%80===0){
+
+  objects.push({
+   x:30+Math.random()*420,
+   y:-20,
+   r:9,
+   type:"orb",
+   vx:0,
+   speed:0,
+   dead:false
+  });
+
  }
 
  objects=objects.filter(o=>!o.dead);
 
+ // Particles
+
  particles.forEach(p=>{
-  p.x+=p.vx;p.y+=p.vy;
-  p.vx*=.98;p.vy*=.98;p.life--;
+  p.x+=p.vx*t;
+  p.y+=p.vy*t;
+  p.vx*=Math.pow(.98,t);
+  p.vy*=Math.pow(.98,t);
+  p.life-=t;
  });
+
  particles=particles.filter(p=>p.life>0);
 
- if(frame%12===0){
-  score++;
-  $("score").textContent=score;
+ // Score
+
+ score+=dt/12;
+ score=Math.floor(score);
+
+ $("score").textContent=score;
+ $("combo").textContent=combo;
+
+ if(frameCounter%600<dt){
+  combo=0;
  }
 
- if(shake>0)shake*=.85;
+ $("powerStatus").textContent=
+ shield?"◉ SHIELD ACTIVE":
+ slowTimer>0?"◉ SLOW MOTION":
+ "";
+
+ if(shake>0)shake*=Math.pow(.85,t);
+
 }
 
+let frameCounter=0;
+
 function draw(){
+
  ctx.save();
- if(shake>1)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+
+ if(shake>1){
+  ctx.translate(
+   (Math.random()-.5)*shake,
+   (Math.random()-.5)*shake
+  );
+ }
+
  ctx.clearRect(-30,-30,540,660);
 
  ctx.fillStyle="#100814";
  ctx.fillRect(-30,-30,540,660);
 
+ // Grid
+
  ctx.strokeStyle="#251127";
  ctx.lineWidth=1;
- let offset=frame*3%40;
+
+ let offset=elapsed*180%40;
 
  for(let x=0;x<480;x+=40){
-  ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,600);ctx.stroke();
- }
- for(let y=-40+offset;y<640;y+=40){
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(480,y);ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x,0);
+  ctx.lineTo(x,600);
+  ctx.stroke();
  }
 
+ for(let y=-40+offset;y<640;y+=40){
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(480,y);
+  ctx.stroke();
+ }
+
+ // Objects
+
  objects.forEach(o=>{
+
   ctx.save();
   ctx.translate(o.x,o.y);
+
   if(o.type==="orb"){
-   ctx.shadowBlur=25;ctx.shadowColor="#54eaff";
+
+   ctx.shadowBlur=25;
+   ctx.shadowColor="#54eaff";
    ctx.fillStyle="#54eaff";
-   ctx.beginPath();ctx.arc(0,0,o.r,0,Math.PI*2);ctx.fill();
+
+   ctx.beginPath();
+   ctx.arc(0,0,o.r,0,Math.PI*2);
+   ctx.fill();
+
    ctx.fillStyle="white";
-   ctx.beginPath();ctx.arc(0,0,3,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();
+   ctx.arc(0,0,3,0,Math.PI*2);
+   ctx.fill();
+
+  }else if(o.type==="shield"){
+
+   ctx.shadowBlur=25;
+   ctx.shadowColor="#54eaff";
+   ctx.strokeStyle="#54eaff";
+   ctx.lineWidth=3;
+
+   ctx.beginPath();
+   ctx.arc(0,0,o.r,0,Math.PI*2);
+   ctx.stroke();
+
+   ctx.fillStyle="#54eaff";
+   ctx.fillRect(-3,-3,6,6);
+
+  }else if(o.type==="slow"){
+
+   ctx.shadowBlur=25;
+   ctx.shadowColor="#ffe65c";
+   ctx.fillStyle="#ffe65c";
+
+   ctx.beginPath();
+   ctx.arc(0,0,o.r,0,Math.PI*2);
+   ctx.fill();
+
+   ctx.fillStyle="#4a3610";
+   ctx.fillRect(-2,-6,4,12);
+
   }else{
-   ctx.rotate(frame*.05);
-   ctx.shadowBlur=20;ctx.shadowColor="#ff1744";
+
+   ctx.rotate(elapsed*2);
+
+   ctx.shadowBlur=20;
+   ctx.shadowColor="#ff1744";
    ctx.fillStyle="#ff315c";
+
    ctx.fillRect(-o.r,-o.r,o.r*2,o.r*2);
+
    ctx.strokeStyle="#ffb2c0";
    ctx.strokeRect(-o.r,-o.r,o.r*2,o.r*2);
+
   }
+
   ctx.restore();
+
  });
+
+ // Player
 
  ctx.save();
  ctx.translate(player.x,player.y);
- ctx.shadowBlur=25;ctx.shadowColor="#52eaff";
+
+ ctx.shadowBlur=25;
+ ctx.shadowColor="#52eaff";
  ctx.fillStyle="#8cddff";
+
  ctx.beginPath();
- ctx.moveTo(0,-19);ctx.lineTo(14,14);
- ctx.lineTo(0,8);ctx.lineTo(-14,14);
- ctx.closePath();ctx.fill();
+ ctx.moveTo(0,-19);
+ ctx.lineTo(14,14);
+ ctx.lineTo(0,8);
+ ctx.lineTo(-14,14);
+ ctx.closePath();
+ ctx.fill();
+
+ // Shield visual
+
+ if(shield){
+
+  ctx.strokeStyle="#54eaff";
+  ctx.lineWidth=2;
+  ctx.shadowBlur=20;
+
+  ctx.beginPath();
+  ctx.arc(0,0,25,0,Math.PI*2);
+  ctx.stroke();
+
+ }
+
  ctx.restore();
+
+ // Particles
 
  particles.forEach(p=>{
-  ctx.globalAlpha=p.life/30;
+
+  ctx.globalAlpha=Math.max(0,p.life/30);
   ctx.fillStyle=p.color;
-  ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,3,0,Math.PI*2);
+  ctx.fill();
+
  });
+
  ctx.globalAlpha=1;
+
  ctx.restore();
+
 }
 
-function loop(){
- update();
+function loop(now){
+
+ let dt=(now-lastTime)/ (1000/60);
+
+ if(!lastTime)dt=1;
+
+ lastTime=now;
+
+ // Prevent huge jumps after browser tab inactivity
+
+ dt=Math.min(dt,3);
+
+ if(running){
+  frameCounter+=dt;
+  update(dt);
+ }
+
  draw();
+
  requestAnimationFrame(loop);
+
 }
-loop();
+
+// Controls
+
+onkeydown=e=>{
+
+ keys[e.key.toLowerCase()]=true;
+
+ if(["arrowleft","arrowright"," "].includes(e.key.toLowerCase())){
+  e.preventDefault();
+ }
+
+};
+
+onkeyup=e=>{
+ keys[e.key.toLowerCase()]=false;
+};
+
+function pointerX(e){
+
+ const r=canvas.getBoundingClientRect();
+
+ return (e.clientX-r.left)/r.width*480;
+
+}
+
+canvas.onpointerdown=e=>{
+ pointer=pointerX(e);
+};
+
+canvas.onpointermove=e=>{
+ if(pointer!==null)pointer=pointerX(e);
+};
+
+window.onpointerup=()=>pointer=null;
+window.onpointercancel=()=>pointer=null;
+
+document.addEventListener("visibilitychange",()=>{
+ lastTime=performance.now();
+});
+
+requestAnimationFrame(loop);
+
 </script>
 </body>
 </html>
