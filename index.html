@@ -1,870 +1,1212 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jamed</title>
-<meta name="description" content="Jamed is a space for ideas, creativity, technology and possibility.">
+<title>Jamed — Play, Learn, Explore</title>
+<meta name="description" content="A digital space for games, learning, experiments and ideas.">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
-    --bg: #f5f6f8;
-    --dark: #101522;
-    --blue: #315de8;
-    --muted: #737b8c;
-    --white: #ffffff;
+  --bg:#070b16;
+  --panel:#0d1425;
+  --panel2:#111c31;
+  --ink:#f3f6ff;
+  --muted:#98a6c1;
+  --blue:#4c7dff;
+  --cyan:#48e5ff;
+  --purple:#a875ff;
+  --lime:#b7ff76;
+  --line:#ffffff16;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
-    background: var(--bg);
-    color: var(--dark);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 75% 12%,#193c7438,transparent 34%),
+    radial-gradient(ellipse at 10% 55%,#47236c20,transparent 32%),
+    linear-gradient(#ffffff05 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff05 1px,transparent 1px);
+  background-size:auto,auto,48px 48px,48px 48px;
+  mask-image:linear-gradient(to bottom,#000,transparent 90%);
 }
+
+a { color:inherit;text-decoration:none; }
+button { font:inherit; }
 
 .container {
-    width: min(1160px, 88%);
-    margin: auto;
+  width:min(1200px,88%);
+  margin:auto;
 }
 
-/* NAVIGATION */
-
 nav {
-    height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
 }
 
 .logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: -2px;
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:-2px;
 }
 
-.logo span {
-    color: var(--blue);
-}
+.logo span { color:var(--cyan); }
 
 .nav-links {
-    display: flex;
-    gap: 35px;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 600;
+  display:flex;
+  align-items:center;
+  gap:34px;
+  font-size:13px;
+  font-weight:600;
+  color:#b9c5dc;
 }
 
-.nav-links a {
-    transition: color .2s;
+.nav-links a { transition:color .2s; }
+.nav-links a:hover { color:var(--cyan); }
+
+.nav-pill {
+  border:1px solid #ffffff2a;
+  border-radius:30px;
+  padding:11px 17px;
+  color:var(--ink);
 }
 
-.nav-links a:hover {
-    color: var(--blue);
+.menu-btn {
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:25px;
 }
-
-.nav-contact {
-    background: var(--dark);
-    color: white;
-    padding: 12px 20px;
-    border-radius: 30px;
-}
-
-/* HERO */
 
 .hero {
-    min-height: 690px;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
+  min-height:690px;
+  display:grid;
+  grid-template-columns:1.02fr .98fr;
+  align-items:center;
+  gap:30px;
+  padding:72px 0 85px;
+  position:relative;
 }
 
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 750px;
-    padding: 90px 0;
+.eyebrow,.micro,.section-label {
+  font:10px 'DM Mono',monospace;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--cyan);
 }
 
 .eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--blue);
-    margin-bottom: 30px;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-.hero h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(60px, 8vw, 108px);
-    line-height: .99;
-    letter-spacing: -7px;
-    font-weight: 600;
+.live-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 14px var(--lime);
+  animation:blink 1.5s infinite;
 }
 
-.hero h1 span {
-    color: var(--blue);
+h1 {
+  font-size:clamp(58px,7.5vw,100px);
+  line-height:.94;
+  letter-spacing:-7px;
+  margin:27px 0 25px;
+  font-weight:600;
 }
 
-.hero-description {
-    margin-top: 32px;
-    max-width: 460px;
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.8;
+h1 .gradient {
+  background:linear-gradient(100deg,var(--cyan),#8e9bff 55%,var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-copy {
+  max-width:470px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.8;
 }
 
 .hero-actions {
-    margin-top: 35px;
-    display: flex;
-    align-items: center;
-    gap: 25px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:32px;
+  flex-wrap:wrap;
 }
 
-.primary-btn {
-    display: inline-block;
-    padding: 16px 25px;
-    background: var(--blue);
-    color: white;
-    border-radius: 40px;
-    font-size: 13px;
-    font-weight: 700;
-    transition: transform .25s, box-shadow .25s;
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:18px;
+  padding:14px 19px;
+  border-radius:7px;
+  background:linear-gradient(100deg,#3268ef,#7254e8);
+  box-shadow:0 8px 35px #315de844;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  transition:transform .2s,box-shadow .2s;
+  border:0;
+  cursor:pointer;
 }
 
-.primary-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px #315de83d;
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 42px #4c7dff66;
 }
 
-.text-link {
-    font-size: 13px;
-    font-weight: 700;
+.btn.ghost {
+  background:#ffffff08;
+  border:1px solid #ffffff25;
+  box-shadow:none;
 }
 
-.text-link:hover {
-    color: var(--blue);
+.hero-stage {
+  height:510px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
 }
 
-/* HERO GRAPHIC */
-
-.graphic {
-    position: absolute;
-    right: -100px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 570px;
-    height: 570px;
-    pointer-events: none;
+#particleCanvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
 }
 
-.orbit {
-    position: absolute;
-    inset: 40px;
-    border: 1px solid #dce0e9;
-    border-radius: 50%;
-    animation: rotate 35s linear infinite;
+.reactor {
+  width:230px;
+  height:230px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  filter:drop-shadow(0 0 50px #3f7aff55);
 }
 
-.orbit.two {
-    inset: 100px;
-    animation-direction: reverse;
-    border-style: dashed;
+.reactor-core {
+  width:125px;
+  height:125px;
+  border-radius:36% 64% 58% 42%/44% 42% 58% 56%;
+  background:radial-gradient(circle at 30% 25%,#c1faff,#4a9bff 35%,#6545df 72%,#151d65);
+  box-shadow:inset -15px -20px 35px #080d3a99,0 0 40px #4b8bff88;
+  animation:coreMorph 7s ease-in-out infinite alternate,coreFloat 4s ease-in-out infinite;
 }
 
-.orbit.three {
-    inset: 160px;
+.ring {
+  position:absolute;
+  border:1px solid #70dfff55;
+  border-radius:50%;
+  inset:0;
+  animation:spin 18s linear infinite;
 }
 
-.core {
-    position: absolute;
-    width: 155px;
-    height: 155px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: linear-gradient(135deg, #315de8, #7996ff);
-    border-radius: 42px;
-    transform-origin: center;
-    box-shadow: 0 25px 70px #315de850;
-    animation: float 5s ease-in-out infinite;
+.ring:before {
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  top:22px;
+  left:38px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 18px var(--cyan);
 }
 
-.core::after {
-    content: "J";
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-family: 'Space Grotesk';
-    font-size: 85px;
-    color: white;
-    font-weight: 600;
+.ring.r2 {
+  inset:25px;
+  border-color:#a875ff66;
+  animation-direction:reverse;
+  animation-duration:13s;
+  border-style:dashed;
 }
 
-.dot {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #e6b95c;
+.ring.r3 {
+  inset:-35px;
+  border-color:#ffffff1c;
+  animation-duration:30s;
 }
 
-.dot.one { top: 70px; left: 120px; }
-.dot.two { right: 80px; top: 180px; background: #315de8; }
-.dot.three { bottom: 65px; left: 180px; background: #b5c4df; }
-
-@keyframes rotate {
-    to { transform: rotate(360deg); }
+.reactor-label {
+  position:absolute;
+  bottom:-42px;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:2px;
+  color:#a8b9d8;
 }
 
-@keyframes float {
-    0%,100% { margin-top: 0; }
-    50% { margin-top: -18px; }
+.float-tag {
+  position:absolute;
+  background:#0c1426dd;
+  border:1px solid #ffffff20;
+  border-radius:8px;
+  padding:12px 14px;
+  backdrop-filter:blur(12px);
+  font:10px 'DM Mono',monospace;
+  color:#b9c9e5;
+  box-shadow:0 12px 35px #0005;
 }
 
-/* TICKER */
-
-.led-display {
-    background: #101114;
-    padding: 25px 40px;
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100px;
-    position: relative;
+.float-tag b {
+  display:block;
+  color:var(--lime);
+  font-size:12px;
+  margin-top:6px;
+  font-weight:500;
 }
 
-.led-word {
-    font-family: 'Courier New', monospace;
-    font-size: clamp(30px, 5vw, 55px);
-    font-weight: 800;
-    letter-spacing: 8px;
-    color: #f5b942;
-    text-shadow: 0 0 8px #f5b942, 0 0 20px #f5b942;
-    animation: ledReveal 0.8s ease;
+.tag-a { top:55px;right:0; }
+.tag-b { bottom:55px;left:0; }
+.tag-c { top:48%;right:-10px; }
+
+@keyframes spin { to { transform:rotate(360deg); } }
+
+@keyframes coreMorph {
+  to {
+    border-radius:62% 38% 40% 60%/52% 60% 40% 48%;
+    transform:rotate(22deg);
+  }
 }
 
-@keyframes ledReveal {
-    0% {
-        opacity: 0;
-        filter: blur(8px);
-        transform: translateY(8px);
-    }
-    100% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-    }
+@keyframes coreFloat {
+  50% { translate:0 -12px; }
 }
 
-/* SECTION INTRO */
+@keyframes blink { 50% { opacity:.35; } }
 
-.section {
-    padding: 115px 0;
+.ticker {
+  border-top:1px solid #ffffff16;
+  border-bottom:1px solid #ffffff16;
+  overflow:hidden;
+  padding:17px 0;
+  background:#0a1020;
 }
 
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 55px;
-    gap: 30px;
+.ticker-track {
+  display:flex;
+  gap:38px;
+  width:max-content;
+  animation:marquee 30s linear infinite;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:2px;
+  color:#aab8d4;
 }
 
-.section-label {
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 18px;
+.ticker b {
+  color:var(--cyan);
+  font-weight:400;
 }
 
-.section-heading h2 {
-    font-family: 'Space Grotesk';
-    font-size: clamp(38px, 5vw, 58px);
-    letter-spacing: -3px;
-    line-height: 1.1;
+@keyframes marquee {
+  to { transform:translateX(-50%); }
 }
 
-.section-heading p {
-    color: var(--muted);
-    max-width: 300px;
-    line-height: 1.7;
-    font-size: 14px;
+.section { padding:105px 0; }
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:35px;
 }
 
-/* PROJECTS */
-
-.projects {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
+.section-head h2 {
+  font-size:clamp(37px,5vw,58px);
+  letter-spacing:-3px;
+  line-height:1.03;
+  margin-top:13px;
 }
 
-.project {
-    min-height: 310px;
-    padding: 32px;
-    border-radius: 20px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform .3s;
+.section-head p {
+  max-width:330px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
 }
 
-.project:hover {
-    transform: translateY(-7px);
+.experiment-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr .8fr;
+  gap:15px;
 }
 
-.project:nth-child(1) { background: #e2e9ff; }
-.project:nth-child(2) { background: #e5e9ed; }
-.project:nth-child(3) { background: #e9e3d7; }
-.project:nth-child(4) { background: #dcebe7; }
-
-.project-number {
-    font-size: 12px;
-    color: #6f7787;
-    letter-spacing: 2px;
+.exp-card {
+  min-height:280px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(145deg,#121e35,#0a1020);
+  padding:23px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .25s,border-color .25s;
 }
 
-.project-symbol {
-    position: absolute;
-    right: 35px;
-    top: 35px;
-    font-size: 85px;
-    font-family: 'Space Grotesk';
-    font-weight: 700;
-    opacity: .13;
-    transition: transform .4s;
+.exp-card:hover {
+  transform:translateY(-5px);
+  border-color:#6b9dff70;
 }
 
-.project:hover .project-symbol {
-    transform: rotate(-12deg) scale(1.15);
+.exp-card.feature {
+  min-height:350px;
+  background:
+    radial-gradient(circle at 72% 28%,#284a9a77,transparent 45%),
+    linear-gradient(145deg,#14284c,#0b1222);
 }
 
-.project h3 {
-    font-family: 'Space Grotesk';
-    font-size: 35px;
-    letter-spacing: -1px;
-    margin-bottom: 10px;
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#9aabc9;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1px;
 }
 
-.project p {
-    color: #626b7b;
-    font-size: 14px;
-    max-width: 290px;
-    line-height: 1.7;
+.status { color:var(--lime); }
+
+.exp-card h3 {
+  font-size:25px;
+  letter-spacing:-1px;
+  margin-bottom:7px;
 }
 
-.project-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.exp-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  max-width:310px;
 }
 
-.project-arrow {
-    width: 43px;
-    height: 43px;
-    background: #ffffffa8;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-    transition: background .2s, transform .2s;
+.card-link {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+  font:10px 'DM Mono',monospace;
+  letter-spacing:1px;
+  color:var(--cyan);
 }
 
-.project:hover .project-arrow {
-    background: white;
-    transform: rotate(45deg);
+.mini-visual {
+  height:150px;
+  position:absolute;
+  right:14px;
+  top:65px;
+  width:48%;
+  pointer-events:none;
 }
 
-/* STATEMENT */
-
-.statement {
-    background: var(--dark);
-    color: white;
-    padding: 125px 0;
-    position: relative;
-    overflow: hidden;
+.bounce-ball {
+  position:absolute;
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#e2ffff,#45d9ff 30%,#4759f1 70%);
+  box-shadow:0 0 35px #3dcfff99;
+  top:40px;
+  left:38%;
+  animation:bob 3s ease-in-out infinite;
 }
 
-.statement-content {
-    max-width: 850px;
-    position: relative;
-    z-index: 2;
+.bounce-ball:after {
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid #ffffff80;
+  border-radius:50%;
 }
 
-.statement h2 {
-    font-family: 'Space Grotesk';
-    font-size: clamp(43px, 6vw, 76px);
-    letter-spacing: -4px;
-    line-height: 1.1;
+.mini-orbit {
+  position:absolute;
+  width:145px;
+  height:75px;
+  border:1px solid #6f9dff88;
+  border-radius:50%;
+  top:36px;
+  left:17%;
+  transform:rotate(-28deg);
+  animation:spin 9s linear infinite;
 }
 
-.statement h2 span {
-    color: #819dff;
+.mini-orbit:after {
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  background:var(--lime);
+  border-radius:50%;
+  top:4px;
+  left:25px;
+  box-shadow:0 0 12px var(--lime);
 }
 
-.statement p {
-    margin-top: 35px;
-    color: #aab3c5;
-    max-width: 500px;
-    line-height: 1.9;
-    font-size: 15px;
+@keyframes bob {
+  50% { transform:translateY(-16px) scale(1.06); }
 }
 
-.statement-decoration {
-    position: absolute;
-    right: -130px;
-    bottom: -260px;
-    width: 600px;
-    height: 600px;
-    border: 1px solid #ffffff15;
-    border-radius: 50%;
-    box-shadow: 0 0 0 65px #ffffff08, 0 0 0 130px #ffffff05;
+.wave {
+  position:absolute;
+  inset:20px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
 }
 
-/* EXPLORE */
-
-.explore {
-    padding: 120px 0;
+.wave i {
+  display:block;
+  width:5px;
+  border-radius:5px;
+  background:linear-gradient(var(--cyan),var(--purple));
+  height:35px;
+  animation:wave 1s ease-in-out infinite alternate;
 }
 
-.explore-box {
-    background: #e5eaff;
-    border-radius: 25px;
-    padding: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 35px;
+.wave i:nth-child(2n) { animation-delay:.2s; }
+.wave i:nth-child(3n) { animation-delay:.4s; }
+
+@keyframes wave {
+  to { height:105px;opacity:.45; }
 }
 
-.explore h2 {
-    font-family: 'Space Grotesk';
-    font-size: clamp(35px, 5vw, 55px);
-    letter-spacing: -3px;
+.exp-card .card-symbol {
+  position:absolute;
+  right:22px;
+  top:60px;
+  font-size:100px;
+  line-height:1;
+  color:#8b7bff25;
 }
 
-.explore p {
-    color: #687287;
-    margin-top: 15px;
-    line-height: 1.7;
-    max-width: 420px;
+.exp-card .card-symbol.cyan { color:#4ce6ff25; }
+.exp-card .card-symbol.lime { color:#b7ff7625; }
+
+.interactive-lab {
+  margin-top:16px;
+  border:1px solid #ffffff19;
+  border-radius:16px;
+  background:linear-gradient(120deg,#101a30,#0b1120);
+  padding:25px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:20px;
 }
 
-/* FOOTER */
-
-footer {
-    background: var(--dark);
-    color: white;
-    padding: 55px 0 30px;
+.lab-copy h3 {
+  font-size:20px;
+  margin:9px 0 6px;
 }
 
-.footer-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 50px;
+.lab-copy p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  max-width:530px;
+}
+
+.lab-control {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.lab-readout {
+  font:10px 'DM Mono',monospace;
+  color:var(--cyan);
+  min-width:100px;
+}
+
+.signal {
+  height:38px;
+  width:38px;
+  border:1px solid #53eaff88;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  box-shadow:0 0 20px #48e5ff22;
+  transition:transform .3s,background .3s;
+}
+
+.signal.active {
+  transform:scale(1.35);
+  background:#48e5ff22;
+  box-shadow:0 0 35px #48e5ff99;
+}
+
+.pillars {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.pillar {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+  background:#0c1424;
+  min-height:190px;
+  transition:background .2s,transform .2s;
+}
+
+.pillar:hover {
+  background:#121f38;
+  transform:translateY(-4px);
+}
+
+.pillar .icon {
+  font-size:22px;
+  color:var(--cyan);
+  margin-bottom:28px;
+}
+
+.pillar h3 {
+  font-size:18px;
+  margin-bottom:7px;
+}
+
+.pillar p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.65;
+}
+
+.manifesto {
+  padding:105px 0;
+  background:linear-gradient(110deg,#0c1426,#101b34);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+
+.manifesto:after {
+  content:"J";
+  position:absolute;
+  right:7%;
+  top:-140px;
+  font-size:550px;
+  font-weight:700;
+  color:#ffffff05;
+  pointer-events:none;
+}
+
+.manifesto-inner {
+  position:relative;
+  z-index:1;
+  max-width:850px;
+}
+
+.manifesto h2 {
+  font-size:clamp(40px,6vw,72px);
+  letter-spacing:-4px;
+  line-height:1.06;
+  margin-top:20px;
+}
+
+.manifesto h2 span { color:var(--cyan); }
+
+.manifesto p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  max-width:540px;
+  margin-top:25px;
+}
+
+footer { padding:35px 0 28px; }
+
+.footer-top,.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
 }
 
 .footer-logo {
-    font-family: 'Space Grotesk';
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: -3px;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:-2px;
 }
 
-.footer-logo span {
-    color: #819dff;
-}
+.footer-logo span { color:var(--cyan); }
 
 .footer-links {
-    display: flex;
-    gap: 25px;
-    font-size: 12px;
-    color: #aab3c5;
+  display:flex;
+  gap:23px;
+  color:#9caac4;
+  font-size:11px;
 }
 
 .footer-bottom {
-    border-top: 1px solid #ffffff18;
-    padding-top: 25px;
-    display: flex;
-    justify-content: space-between;
-    color: #818b9d;
-    font-size: 11px;
+  border-top:1px solid var(--line);
+  margin-top:30px;
+  padding-top:20px;
+  color:#7888a5;
+  font:9px 'DM Mono',monospace;
+  letter-spacing:.5px;
 }
 
-/* REVEAL ANIMATIONS */
-
 .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity .8s ease, transform .8s ease;
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s ease,transform .7s ease;
 }
 
 .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  opacity:1;
+  transform:none;
 }
 
-/* MOBILE */
+@media(max-width:850px) {
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:65px;
+  }
 
-@media(max-width: 800px) {
-    .nav-links { gap: 15px; }
-    .nav-links a:not(.nav-contact) { display: none; }
+  .hero-stage {
+    height:390px;
+    margin-top:-20px;
+  }
 
-    .hero { min-height: 650px; }
+  .experiment-grid { grid-template-columns:1fr 1fr; }
+  .exp-card.feature { grid-column:1/-1; }
+  .pillars { grid-template-columns:1fr 1fr; }
 
-    .hero h1 {
-        letter-spacing: -4px;
-    }
+  .section-head {
+    align-items:start;
+    flex-direction:column;
+  }
 
-    .graphic {
-        opacity: .22;
-        right: -300px;
-    }
-
-    .projects {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading {
-        display: block;
-    }
-
-    .section-heading p {
-        margin-top: 20px;
-    }
-
-    .explore-box {
-        padding: 40px 30px;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .footer-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 30px;
-    }
-
-    .footer-links {
-        flex-wrap: wrap;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        gap: 12px;
-    }
+  .tag-c { right:0; }
 }
 
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-    }
+@media(max-width:620px) {
+  .container { width:90%; }
+  nav { height:72px; }
 
-    .reveal {
-        opacity: 1;
-        transform: none;
-    }
+  .nav-links {
+    display:none;
+    position:absolute;
+    z-index:10;
+    top:72px;
+    left:0;
+    right:0;
+    padding:22px 5%;
+    background:#0b1222;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+
+  .nav-links.open { display:flex; }
+  .menu-btn { display:block; }
+
+  .hero {
+    min-height:0;
+    padding:65px 0 45px;
+  }
+
+  h1 {
+    font-size:clamp(55px,14vw,78px);
+    letter-spacing:-4px;
+  }
+
+  .hero-copy { font-size:14px; }
+
+  .hero-stage {
+    height:330px;
+  }
+
+  .reactor { transform:scale(.8); }
+
+  .tag-a { right:0;top:10px; }
+  .tag-b { left:0;bottom:15px; }
+  .tag-c { display:none; }
+
+  .section { padding:75px 0; }
+  .experiment-grid { grid-template-columns:1fr; }
+  .exp-card.feature { grid-column:auto; }
+
+  .exp-card,.exp-card.feature { min-height:270px; }
+
+  .interactive-lab { grid-template-columns:1fr; }
+  .pillars { grid-template-columns:1fr 1fr; }
+
+  .footer-top,.footer-bottom {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .footer-links { flex-wrap:wrap; }
 }
 
-    .dropdown {
-    position: relative;
-    display: inline-block;
-}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
 
-.dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 180px;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-    z-index: 1000;
-    overflow: hidden;
-}
-
-.dropdown-content a {
-    display: block;
-    padding: 12px 16px;
-    color: #333;
-    text-decoration: none;
-    transition: background 0.2s ease;
-}
-
-.dropdown-content a:hover {
-    background: #f0f4f8;
-}
-
-.dropdown:hover .dropdown-content {
-    display: block;
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
 <div class="container">
-<nav>
-    <a href="#" class="logo">jamed<span>.</span></a>
+  <nav>
+    <a href="#home" class="logo" aria-label="Jamed home">jamed<span>.</span></a>
 
-    <div class="nav-links">
-        <a href="#about">About</a>
-        <div class="dropdown">
-            <a href="#projects" class="dropbtn">Education Models ▾</a>
-            <div class="dropdown-content">
-                <a href="comingsoon.html">GCSE</a>
-                <a href="comingsoon.html">A-Level</a>
-                <a href="comingsoon.html">Medical School</a>
-            </div>
-        </div>
-        <a href="diffusion.html">Diffusion/Osmosis</a>
-        <a href="mailto:jamed.space@gmail.com" class="nav-contact">Get in touch ↗</a>
+    <div class="nav-links" id="navLinks">
+      <a href="comingsoon.html">Play</a>
+      <a href="comingsoon.html">Learn</a>
+      <a href="comingsoon.html">Explore</a>
+      <a href="comingsoon.html">Community</a>
+      <a href="mailto:jamed.space@gmail.com" class="nav-pill">Get in touch ↗</a>
     </div>
-</nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </nav>
 </div>
 
-<!-- HERO -->
-<section class="hero">
-<div class="container">
-    <div class="hero-content">
-        <div class="eyebrow">INDEPENDENTLY CURIOUS. ALWAYS CREATING.</div>
+<main id="home">
 
-        <h1>
-            Ideas deserve<br>
-            somewhere <span>to go.</span>
-        </h1>
+<section class="container hero">
+  <div class="hero-content">
+    <div class="eyebrow"><span class="live-dot"></span> A SPACE FOR WHAT'S NEXT</div>
 
-        <p class="hero-description">
-            Exploring ideas, building things and creating possibilities.
-            A space for curiosity, creativity and whatever comes next.
-        </p>
+    <h1>Curiosity<br>looks good<br><span class="gradient">in motion.</span></h1>
 
-        <div class="hero-actions">
-            <a href="#projects" class="primary-btn">Discover Jamed ↗</a>
-            <a href="#about" class="text-link">A little about us ↓</a>
-        </div>
+    <p class="hero-copy">
+      Play with an idea. Pull something apart. Learn how the world works.
+      Jamed is a digital playground for games, experiments and things worth discovering.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#play">Find something to do <span>↘</span></a>
+      <a class="btn ghost" href="#explore">Explore the unexpected</a>
     </div>
+  </div>
+
+  <div class="hero-stage" aria-label="Interactive animated Jamed signal reactor">
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="reactor" id="reactor" role="button" tabindex="0" aria-label="Activate the Jamed reactor">
+      <div class="ring r3"></div>
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="reactor-core"></div>
+      <div class="reactor-label">TAP TO DISRUPT THE SIGNAL</div>
+    </div>
+
+    <div class="float-tag tag-a">SYSTEM / 001<b>CURIOUS BY DESIGN</b></div>
+    <div class="float-tag tag-b">SIGNAL STRENGTH<b id="signalStrength">87.4%</b></div>
+    <div class="float-tag tag-c">MODE<b>EXPERIMENTAL</b></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>PLAY WITHOUT A PLAN</span><b>✳</b>
+    <span>FOLLOW THE QUESTION</span><b>✳</b>
+    <span>MAKE A DISCOVERY</span><b>✳</b>
+    <span>TRY SOMETHING STRANGE</span><b>✳</b>
+    <span>PLAY WITHOUT A PLAN</span><b>✳</b>
+    <span>FOLLOW THE QUESTION</span><b>✳</b>
+    <span>MAKE A DISCOVERY</span><b>✳</b>
+    <span>TRY SOMETHING STRANGE</span><b>✳</b>
+  </div>
 </div>
 
-<div class="graphic">
-    <div class="orbit"></div>
-    <div class="orbit two"></div>
-    <div class="orbit three"></div>
-    <div class="core"></div>
-    <div class="dot one"></div>
-    <div class="dot two"></div>
-    <div class="dot three"></div>
-</div>
+<section class="container section" id="play">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label">01 / PLAY</div>
+      <h2>Take a break<br>from predictable.</h2>
+    </div>
+    <p>Quick games, tougher challenges and little reasons to say “one more go”. Find your next favourite distraction.</p>
+  </div>
+
+  <div class="experiment-grid">
+
+    <a class="exp-card feature reveal" href="neon.html">
+      <div class="card-top">
+        <span>ARCADE / 001</span>
+        <span class="status">● PLAYABLE</span>
+      </div>
+
+      <div class="mini-visual">
+        <div class="mini-orbit"></div>
+        <div class="bounce-ball"></div>
+      </div>
+
+      <div>
+        <h3>Neon Run</h3>
+        <p>Dodge, survive, level up. How far can you get before the screen catches up with you?</p>
+        <span class="card-link">ENTER THE GAME ↗</span>
+      </div>
+    </a>
+
+    <a class="exp-card reveal" href="#explore">
+      <div class="card-top">
+        <span>DAILY / 002</span>
+        <span>COMING SOON</span>
+      </div>
+
+      <div class="card-symbol cyan">⌁</div>
+
+      <div>
+        <h3>The Daily Trail</h3>
+        <p>A shared puzzle. A ticking clock. A different mystery every day.</p>
+        <span class="card-link">FOLLOW THE TRAIL ↗</span>
+      </div>
+    </a>
+
+    <a class="exp-card reveal" href="#play">
+      <div class="card-top">
+        <span>ARCADE / 003</span>
+        <span>IN THE LAB</span>
+      </div>
+
+      <div class="card-symbol lime">✳</div>
+
+      <div>
+        <h3>More games</h3>
+        <p>New mechanics, strange ideas and experiments in play are on the way.</p>
+        <span class="card-link">STAY TUNED ↗</span>
+      </div>
+    </a>
+
+  </div>
 </section>
 
-<!-- TICKER -->
-<div class="led-display">
-    <div class="led-word" id="ledWord">THINK</div>
-</div>
-<!-- PROJECTS -->
-<section class="section container" id="projects">
-
-    <div class="section-heading reveal">
-        <div>
-            <div class="section-label">01 / WHAT WE DO</div>
-            <h2>Ideas in motion.</h2>
-        </div>
-        <p>
-            Different interests. Different disciplines.
-            One place to bring ideas to life.
-        </p>
+<section class="container section" id="learn">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label">02 / LEARN</div>
+      <h2>Make the complicated<br>click.</h2>
     </div>
+    <p>Go beyond reading about an idea. Interact with it, change it, test it and see what happens.</p>
+  </div>
 
-    <div class="projects">
+  <div class="pillars">
 
-        <a href="#" class="project reveal">
-            <div class="project-number">01 — EDUCATION</div>
-            <div class="project-symbol">Aa</div>
-            <div>
-                <h3>Education</h3>
-                <p>Making learning more engaging, accessible and interesting.</p>
-            </div>
-            <div class="project-bottom">
-                <span class="project-number">LEARN DIFFERENTLY</span>
-                <span class="project-arrow">↗</span>
-            </div>
-        </a>
+    <a class="pillar reveal" href="diffusion.html">
+      <div class="icon">◉</div>
+      <h3>See it happen</h3>
+      <p>Interactive models that bring scientific ideas to life.</p>
+    </a>
 
-        <a href="#" class="project reveal">
-            <div class="project-number">02 — TECHNOLOGY</div>
-            <div class="project-symbol">01</div>
-            <div>
-                <h3>Technology</h3>
-                <p>Building digital tools and experiences that solve problems.</p>
-            </div>
-            <div class="project-bottom">
-                <span class="project-number">BUILD WHAT'S NEXT</span>
-                <span class="project-arrow">↗</span>
-            </div>
-        </a>
+    <a class="pillar reveal" href="#learn">
+      <div class="icon">⌘</div>
+      <h3>Try it yourself</h3>
+      <p>Simulations where you can experiment and learn by doing.</p>
+    </a>
 
-        <a href="#" class="project reveal">
-            <div class="project-number">03 — EXPERIMENTS</div>
-            <div class="project-symbol">✳</div>
-            <div>
-                <h3>Experiments</h3>
-                <p>Exploring possibilities, testing ideas and trying something new.</p>
-            </div>
-            <div class="project-bottom">
-                <span class="project-number">STAY CURIOUS</span>
-                <span class="project-arrow">↗</span>
-            </div>
-        </a>
+    <a class="pillar reveal" href="#learn">
+      <div class="icon">＋</div>
+      <h3>Build understanding</h3>
+      <p>Small challenges that turn knowledge into confidence.</p>
+    </a>
 
-        <a href="#" class="project reveal">
-            <div class="project-number">04 — WHAT'S NEXT</div>
-            <div class="project-symbol">?</div>
-            <div>
-                <h3>Coming next.</h3>
-                <p>Not every idea has a destination. That's part of the fun.</p>
-            </div>
-            <div class="project-bottom">
-                <span class="project-number">WATCH THIS SPACE</span>
-                <span class="project-arrow">↗</span>
-            </div>
-        </a>
+    <a class="pillar reveal" href="#learn">
+      <div class="icon">↗</div>
+      <h3>Go further</h3>
+      <p>From the foundations to more advanced ideas and applications.</p>
+    </a>
 
-    </div>
+  </div>
 </section>
 
-<!-- ABOUT -->
-<section class="statement" id="about">
-    <div class="container">
-        <div class="statement-content reveal">
-            <div class="section-label">02 / THE THINKING</div>
-
-            <h2>
-                We don't think everything
-                needs to have been
-                <span>done before.</span>
-            </h2>
-
-            <p>
-                Sometimes the best ideas start with a simple question:
-                what if?
-
-                Jamed is a place to explore those questions.
-                To think differently, experiment, create and turn
-                interesting ideas into something real.
-            </p>
-        </div>
+<section class="container section" id="explore">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label">03 / EXPLORE</div>
+      <h2>Not everything needs<br>a category.</h2>
     </div>
-    <div class="statement-decoration"></div>
+    <p>Odd experiments, creative tools, interactive stories and ideas that are interesting just because they are.</p>
+  </div>
+
+  <div class="interactive-lab reveal">
+    <div class="lab-copy">
+      <div class="micro">LIVE EXPERIMENT / SIGNAL 04</div>
+      <h3>Disturb the signal.</h3>
+      <p>There is no score and no objective. Just press the button and see what happens when the system gets a little unpredictable.</p>
+    </div>
+
+    <div class="lab-control">
+      <div class="signal" id="signalOrb">✳</div>
+      <div class="lab-readout" id="labReadout">SYSTEM STABLE</div>
+      <button class="btn" id="disturbBtn" type="button">Disrupt ↗</button>
+    </div>
+  </div>
 </section>
 
-<!-- EXPLORE -->
-<section class="explore container" id="explore">
-    <div class="explore-box reveal">
-        <div>
-            <div class="section-label">03 / THE NEXT CHAPTER</div>
-            <h2>Something is<br>always in the making.</h2>
-            <p>
-                There's always another idea to explore,
-                another problem to solve and something
-                new around the corner.
-            </p>
-        </div>
+<section class="manifesto" id="community">
+  <div class="container">
+    <div class="manifesto-inner reveal">
+      <div class="section-label">04 / COMMUNITY</div>
 
-        <a href="mailto:jamed.space@gmail.com" class="primary-btn">
-            Say hello ↗
-        </a>
+      <h2>Better things happen<br>when ideas <span>collide.</span></h2>
+
+      <p>
+        Play the same challenges. Compare your scores. Share what you've discovered.
+        Jamed is being built to bring curious people together, one experiment at a time.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" href="mailto:jamed.space@gmail.com">Get in touch ↗</a>
+        <a class="btn ghost" href="#play">Back to the fun ↑</a>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- FOOTER -->
+</main>
+
 <footer>
-<div class="container">
+  <div class="container">
 
     <div class="footer-top">
-        <a href="#" class="footer-logo">jamed<span>.</span></a>
+      <a href="#home" class="footer-logo">jamed<span>.</span></a>
 
-        <div class="footer-links">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#explore">Explore</a>
-            <a href="mailto:jamed.space@gmail.com">Contact</a>
-        </div>
+      <div class="footer-links">
+        <a href="#play">Play</a>
+        <a href="#learn">Learn</a>
+        <a href="#explore">Explore</a>
+        <a href="#community">Community</a>
+        <a href="mailto:jamed.space@gmail.com">Contact</a>
+      </div>
     </div>
 
     <div class="footer-bottom">
-        <span>© 2026 Jamed. All rights reserved.</span>
-        <span>Curiosity drives us. Creativity moves us.</span>
+      <span>© 2026 Jamed. All rights reserved.</span>
+      <span>Curiosity drives us. Creativity moves us.</span>
     </div>
 
-</div>
+  </div>
 </footer>
 
 <script>
-// SCROLL REVEAL
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.12
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',String(open));
+  menuBtn.textContent = open ? '×' : '☰';
 });
 
-document.querySelectorAll('.reveal').forEach(element => {
-    observer.observe(element);
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click',() => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.textContent = '☰';
+  });
 });
 
-const words = ["THINK", "CREATE", "EXPLORE"];
-let wordIndex = 0;
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
 
-const ledWord = document.getElementById("ledWord");
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-setInterval(() => {
-    wordIndex = (wordIndex + 1) % words.length;
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+const stage = canvas.parentElement;
 
-    ledWord.style.animation = "none";
-    void ledWord.offsetWidth;
+let particles = [];
+let w = 0;
+let h = 0;
+let pulse = 0;
+let pointer = {x:-1000,y:-1000};
 
-    ledWord.textContent = words[wordIndex];
-    ledWord.style.animation = "ledReveal 2s ease";
-}, 3000);
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1,2);
+  w = stage.clientWidth;
+  h = stage.clientHeight;
+
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  particles = Array.from({length:75},() => ({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    vx:(Math.random()-.5)*.45,
+    vy:(Math.random()-.5)*.45,
+    r:Math.random()*1.8+.5
+  }));
+}
+
+function draw() {
+  ctx.clearRect(0,0,w,h);
+
+  particles.forEach(p => {
+    let dx = p.x-pointer.x;
+    let dy = p.y-pointer.y;
+    let dist = Math.hypot(dx,dy) || 1;
+
+    if(dist < 115) {
+      p.vx += dx/dist*.035;
+      p.vy += dy/dist*.035;
+    }
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    p.vx *= .992;
+    p.vy *= .992;
+
+    if(p.x < 0 || p.x > w) p.vx *= -1;
+    if(p.y < 0 || p.y > h) p.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = 'rgba(112,205,255,.75)';
+    ctx.fill();
+  });
+
+  for(let i=0;i<particles.length;i++) {
+    for(let j=i+1;j<particles.length;j++) {
+      let a = particles[i];
+      let b = particles[j];
+      let d = Math.hypot(a.x-b.x,a.y-b.y);
+
+      if(d < 85) {
+        ctx.strokeStyle = `rgba(91,151,255,${(1-d/85)*.19})`;
+        ctx.lineWidth = .7;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  if(pulse > 0) {
+    ctx.beginPath();
+    ctx.arc(w/2,h/2,Math.max(0,170-pulse*2),0,Math.PI*2);
+    ctx.strokeStyle = `rgba(72,229,255,${pulse/100})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    pulse -= 1.4;
+  }
+
+  requestAnimationFrame(draw);
+}
+
+stage.addEventListener('pointermove',e => {
+  const r = stage.getBoundingClientRect();
+  pointer.x = e.clientX-r.left;
+  pointer.y = e.clientY-r.top;
+});
+
+stage.addEventListener('pointerleave',() => {
+  pointer.x = -1000;
+  pointer.y = -1000;
+});
+
+function activateReactor() {
+  pulse = 100;
+  document.getElementById('signalStrength').textContent =
+    (70+Math.random()*29).toFixed(1)+'%';
+}
+
+document.getElementById('reactor').addEventListener('click',activateReactor);
+
+document.getElementById('reactor').addEventListener('keydown',e => {
+  if(e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    activateReactor();
+  }
+});
+
+window.addEventListener('resize',resize);
+resize();
+draw();
+
+const disturbBtn = document.getElementById('disturbBtn');
+const signalOrb = document.getElementById('signalOrb');
+const labReadout = document.getElementById('labReadout');
+
+let resetTimer;
+
+disturbBtn.addEventListener('click',() => {
+  clearTimeout(resetTimer);
+
+  signalOrb.classList.add('active');
+
+  labReadout.textContent = [
+    'SIGNAL DISRUPTED',
+    'NEW PATTERN FOUND',
+    'UNEXPECTED INPUT',
+    'SYSTEM RECONFIGURING'
+  ][Math.floor(Math.random()*4)];
+
+  disturbBtn.textContent = 'Again ↗';
+
+  resetTimer = setTimeout(() => {
+    signalOrb.classList.remove('active');
+    labReadout.textContent = 'SYSTEM STABLE';
+    disturbBtn.textContent = 'Disrupt ↗';
+  },1600);
+});
 </script>
-
-
 
 </body>
 </html>
